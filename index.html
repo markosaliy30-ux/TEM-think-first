@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -11,27 +12,33 @@
   <style>
     :root {
       --bg: #F5F4EE;
-      --surface: #FAF9F5;
-      --surface-strong: #FFFFFF;
-      --border: #E4E1D6;
-      --border-strong: #CFCBC0;
+      --glass-bg: rgba(255, 254, 250, 0.72);
+      --glass-strong: rgba(255, 255, 253, 0.86);
+      --glass-bar: rgba(248, 246, 239, 0.70);
+      --glass-border: rgba(255, 255, 255, 0.80);
+      --glass-edge: rgba(112, 92, 74, 0.12);
+      --border: #E4E0D4;
+      --border-strong: #CEC8BA;
       --text: #262522;
-      --text-muted: #5C5851;
-      --text-subtle: #7A756C;
+      --text-muted: #5A564E;
+      --text-subtle: #78736A;
       --accent: #D97757;
-      --accent-btn: #BC5939;
-      --accent-btn-hover: #A64B2E;
-      --accent-soft: #F7E8E1;
-      --sage: #3D6B52;
-      --sage-soft: #E5F0EA;
-      --amber: #8C5A1E;
-      --amber-soft: #F8EFE0;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 2px 10px rgba(38, 37, 34, 0.04);
+      --accent-btn: #C46040;
+      --accent-btn-hover: #AC4F32;
+      --accent-soft: rgba(217, 119, 87, 0.13);
+      --sage: #33664C;
+      --sage-soft: rgba(51, 102, 76, 0.12);
+      --amber: #8C571B;
+      --amber-soft: rgba(196, 134, 48, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glass: 0 12px 34px rgba(72, 54, 40, 0.07), 0 2px 6px rgba(72, 54, 40, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-pill: 0 4px 14px rgba(72, 54, 40, 0.10), 0 1px 2px rgba(72, 54, 40, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
       --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --spring: cubic-bezier(0.32, 1.16, 0.48, 1);
     }
 
     * {
@@ -41,7 +48,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.6;
@@ -52,13 +59,28 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(620px circle at 12% 8%, rgba(217, 119, 87, 0.15), transparent 62%),
+        radial-gradient(560px circle at 88% 12%, rgba(235, 206, 170, 0.28), transparent 64%),
+        radial-gradient(680px circle at 52% 96%, rgba(217, 119, 87, 0.10), transparent 65%),
+        linear-gradient(180deg, #F6F4EE 0%, #F3F0E7 100%);
     }
 
     a {
       color: var(--accent-btn);
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font: inherit;
       color: inherit;
     }
@@ -66,6 +88,7 @@
     button:focus-visible,
     textarea:focus-visible,
     input:focus-visible,
+    select:focus-visible,
     summary:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
@@ -74,16 +97,18 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(245, 244, 238, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 30;
+      background: var(--glass-bar);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 28px rgba(72, 54, 40, 0.05), inset 0 -1px 0 rgba(112, 92, 74, 0.08);
     }
 
     .topbar-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 18px 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -94,43 +119,144 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(217, 119, 87, 0.25);
     }
 
     .brand-title {
       font-family: var(--serif);
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       margin: 0;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-subtle);
-      margin: 0;
+      margin: 1px 0 0;
     }
 
     .top-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .status-pill {
-      font-size: 0.76rem;
-      padding: 4px 10px;
+    .mode-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(226, 221, 208, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 3px rgba(64, 48, 36, 0.08);
+    }
+
+    .mode-glider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 249, 243, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-pill);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.36s var(--spring), width 0.36s var(--spring), height 0.36s var(--spring);
+    }
+
+    .mode-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      color: var(--text);
+    }
+
+    .mode-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-subtle);
+    }
+
+    .mode-btn[data-mode="offline"][aria-pressed="true"] .mode-dot {
+      background: var(--sage);
+    }
+
+    .mode-btn[data-mode="online"][aria-pressed="true"] .mode-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(217, 119, 87, 0.7);
+    }
+
+    .key-btn {
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      background: rgba(255, 254, 250, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(72, 54, 40, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .key-btn:hover {
+      background: rgba(255, 255, 253, 0.92);
+      transform: translateY(-1px);
+    }
+
+    .key-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #C4BEB0;
+    }
+
+    .key-status-dot.has-key {
+      background: var(--sage);
+      box-shadow: 0 0 6px rgba(51, 102, 76, 0.5);
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 254, 250, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
@@ -149,48 +275,73 @@
     }
 
     .nav-wrap {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 0 18px 10px;
+      padding: 0 18px 12px;
     }
 
     .nav-tabs {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: #ECEAE1;
+      flex-wrap: nowrap;
+      gap: 4px;
       padding: 5px;
-      border-radius: 14px;
+      border-radius: 999px;
+      background: rgba(226, 220, 207, 0.52);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 4px rgba(72, 54, 40, 0.08), 0 4px 16px rgba(72, 54, 40, 0.04);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-glider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 249, 243, 0.80) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 18px rgba(72, 54, 40, 0.11), 0 1px 3px rgba(217, 119, 87, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, width, height;
+      transition: transform 0.38s var(--spring), width 0.38s var(--spring), height 0.38s var(--spring);
     }
 
     .nav-tab {
-      flex: 1 1 auto;
-      min-width: 92px;
+      position: relative;
+      z-index: 1;
+      flex: 1 1 0;
+      min-width: 84px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 0.89rem;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      transition: color 0.22s ease;
     }
 
     .nav-tab:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.55);
     }
 
     .nav-tab[aria-selected="true"] {
-      background: var(--surface-strong);
       color: var(--text);
       font-weight: 600;
-      box-shadow: 0 1px 4px rgba(38, 37, 34, 0.08);
     }
 
     .step-num {
@@ -200,44 +351,46 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      background: var(--accent-soft);
+      background: rgba(217, 119, 87, 0.15);
       color: var(--accent-btn);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--spring);
     }
 
     .nav-tab[aria-selected="true"] .step-num {
-      background: var(--accent);
+      background: linear-gradient(180deg, #E08262 0%, #C66141 100%);
       color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(198, 97, 65, 0.34);
     }
 
     .badge-count {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       padding: 1px 6px;
       border-radius: 999px;
-      background: var(--border);
+      background: rgba(112, 92, 74, 0.12);
       color: var(--text-muted);
     }
 
     main {
       flex: 1;
-      max-width: 920px;
+      max-width: 940px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px 18px 40px;
+      padding: 24px 18px 44px;
     }
 
     .panel {
       display: none;
-      animation: fadeIn 0.18s ease;
+      animation: panelFloat 0.26s ease;
     }
 
     .panel.is-active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes panelFloat {
+      from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -245,7 +398,7 @@
       font-family: var(--serif);
       font-weight: 600;
       color: var(--text);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .stage-header {
@@ -253,43 +406,45 @@
     }
 
     .stage-kicker {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--accent-btn);
       margin: 0 0 4px;
     }
 
     .stage-title {
-      font-size: 1.65rem;
+      font-size: 1.72rem;
       margin: 0 0 6px;
-      line-height: 1.25;
+      line-height: 1.24;
     }
 
     .stage-intro {
       color: var(--text-muted);
       margin: 0;
-      max-width: 65ch;
+      max-width: 66ch;
       font-size: 0.96rem;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      background: linear-gradient(155deg, rgba(255, 255, 253, 0.78) 0%, rgba(250, 248, 241, 0.62) 100%);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-glass);
       margin-bottom: 16px;
     }
 
     .card-white {
-      background: var(--surface-strong);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(252, 250, 245, 0.74) 100%);
     }
 
     .card-accent {
-      background: var(--accent-soft);
-      border-color: #EAC7B8;
+      background: linear-gradient(150deg, rgba(248, 232, 224, 0.80) 0%, rgba(253, 246, 242, 0.70) 100%);
+      border-color: rgba(232, 186, 168, 0.72);
     }
 
     .field {
@@ -313,31 +468,33 @@
       margin: 0 0 8px;
     }
 
-    textarea, input[type="text"] {
+    textarea, input[type="text"], input[type="password"], select {
       width: 100%;
-      background: var(--surface-strong);
-      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 254, 0.86);
+      border: 1px solid rgba(176, 167, 152, 0.45);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       font-size: 0.97rem;
       line-height: 1.55;
       color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: inset 0 1px 2px rgba(72, 54, 40, 0.04);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
 
     textarea {
       resize: vertical;
-      min-height: 82px;
+      min-height: 84px;
     }
 
     textarea.prompt-box {
-      min-height: 210px;
+      min-height: 220px;
       font-size: 1rem;
     }
 
-    textarea:focus, input[type="text"]:focus {
+    textarea:focus, input[type="text"]:focus, input[type="password"]:focus, select:focus {
+      background: rgba(255, 255, 255, 0.96);
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.16);
+      box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.18), inset 0 1px 2px rgba(72, 54, 40, 0.03);
       outline: none;
     }
 
@@ -347,7 +504,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 15px;
     }
 
     .btn-group {
@@ -358,64 +515,93 @@
 
     .btn {
       border: 1px solid transparent;
-      border-radius: 11px;
-      padding: 10px 18px;
-      font-size: 0.93rem;
+      border-radius: 999px;
+      padding: 10px 19px;
+      font-size: 0.91rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      transition: transform 0.16s var(--spring), background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
     }
 
-    .btn:active {
-      transform: translateY(1px);
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.62;
+      cursor: wait;
     }
 
     .btn-primary {
-      background: var(--accent-btn);
+      background: linear-gradient(180deg, #DC7B5B 0%, #BD5A3A 100%);
       color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 16px rgba(189, 90, 58, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
-    .btn-primary:hover {
-      background: var(--accent-btn-hover);
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #D3704F 0%, #AE4E30 100%);
+      box-shadow: 0 8px 20px rgba(189, 90, 58, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+    }
+
+    .btn-ai {
+      background: linear-gradient(145deg, rgba(248, 229, 220, 0.90) 0%, rgba(255, 249, 245, 0.82) 100%);
+      color: var(--accent-btn);
+      border: 1px solid rgba(217, 119, 87, 0.38);
+      box-shadow: 0 4px 14px rgba(217, 119, 87, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .btn-ai:hover:not(:disabled) {
+      background: linear-gradient(145deg, rgba(247, 221, 209, 0.96) 0%, rgba(255, 252, 250, 0.92) 100%);
+      box-shadow: 0 6px 18px rgba(217, 119, 87, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
     .btn-secondary {
-      background: var(--surface-strong);
-      border-color: var(--border-strong);
+      background: rgba(255, 255, 253, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(255, 255, 255, 0.90);
       color: var(--text);
+      box-shadow: 0 3px 10px rgba(72, 54, 40, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
 
-    .btn-secondary:hover {
-      background: #F0EFE8;
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.94);
     }
 
     .btn-ghost {
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 12px;
+      padding: 8px 13px;
     }
 
-    .btn-ghost:hover {
-      background: #ECEAE1;
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(112, 92, 74, 0.08);
       color: var(--text);
     }
 
     .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      border-radius: 9px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
     }
 
     details.reminder {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
+      background: rgba(255, 254, 250, 0.64);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 13px 18px;
       margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(72, 54, 40, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
 
     details.reminder summary {
@@ -450,14 +636,14 @@
       gap: 12px;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(112, 92, 74, 0.12);
     }
 
     .reminder-item strong {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-subtle);
       margin-bottom: 3px;
     }
@@ -475,19 +661,70 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 9px;
       font-size: 0.82rem;
       color: var(--text-subtle);
     }
 
+    .hint-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-btn);
+    }
+
+    .hint-counter.all-done {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .woven-banner {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(248, 232, 224, 0.82) 0%, rgba(255, 250, 246, 0.78) 100%);
+      border: 1px solid rgba(217, 119, 87, 0.34);
+      display: none;
+    }
+
+    .woven-banner.is-visible {
+      display: block;
+      animation: panelFloat 0.22s ease;
+    }
+
+    .woven-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .woven-banner strong {
+      font-size: 0.88rem;
+      color: var(--accent-btn);
+    }
+
+    .woven-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
     .inline-alert {
       margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
       background: var(--amber-soft);
       color: var(--amber);
       font-size: 0.88rem;
-      border: 1px solid #EBD7B7;
+      border: 1px solid rgba(196, 134, 48, 0.30);
       display: none;
     }
 
@@ -502,7 +739,7 @@
 
     .feedback-wrap.is-visible {
       display: block;
-      animation: fadeIn 0.22s ease;
+      animation: panelFloat 0.25s ease;
     }
 
     .score-hero {
@@ -520,11 +757,12 @@
     }
 
     .score-circle {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      background: var(--surface-strong);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 245, 238, 0.82) 100%);
       border: 4px solid var(--accent);
+      box-shadow: 0 6px 18px rgba(217, 119, 87, 0.16), inset 0 2px 4px rgba(255, 255, 255, 0.9);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -534,7 +772,7 @@
 
     .score-circle .num {
       font-family: var(--serif);
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 700;
       line-height: 1;
     }
@@ -542,6 +780,13 @@
     .score-circle .out-of {
       font-size: 0.72rem;
       color: var(--text-subtle);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .detected-pill {
@@ -552,14 +797,30 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-btn);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      margin-bottom: 6px;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(112, 92, 74, 0.10);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .source-pill.is-ai {
+      background: var(--sage-soft);
+      color: var(--sage);
     }
 
     .score-summary h3 {
       margin: 0 0 4px;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
     }
 
     .score-summary p {
@@ -572,8 +833,9 @@
       margin-top: 16px;
       padding: 14px 16px;
       border-radius: var(--radius-md);
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .compare-head {
@@ -592,9 +854,9 @@
     }
 
     .delta-pill {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
     }
 
@@ -604,7 +866,7 @@
     }
 
     .delta-same {
-      background: #ECEAE1;
+      background: rgba(112, 92, 74, 0.10);
       color: var(--text-muted);
     }
 
@@ -616,22 +878,22 @@
     .compare-pillars {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-top: 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     .mini-diff {
       padding: 3px 9px;
-      border-radius: 7px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(245, 244, 238, 0.88);
+      border: 1px solid rgba(112, 92, 74, 0.12);
       color: var(--text-muted);
     }
 
     .mini-diff.improved {
       background: var(--sage-soft);
-      border-color: #C4DFD0;
+      border-color: rgba(51, 102, 76, 0.24);
       color: var(--sage);
       font-weight: 600;
     }
@@ -645,15 +907,16 @@
     }
 
     .coaching-item {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-left: 4px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 12px 15px;
+      padding: 13px 15px;
+      box-shadow: 0 3px 10px rgba(72, 54, 40, 0.04);
     }
 
     .coaching-tag {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -668,9 +931,9 @@
     }
 
     .coach-promise {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-subtle);
-      margin: 6px 0 0;
+      margin: 4px 0 0;
     }
 
     .pillar-grid {
@@ -681,10 +944,11 @@
     }
 
     .pillar-card {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-md);
-      padding: 13px 14px;
+      padding: 14px 15px;
+      box-shadow: 0 3px 10px rgba(72, 54, 40, 0.04);
     }
 
     .pillar-top {
@@ -708,7 +972,7 @@
     .bar-track {
       height: 7px;
       border-radius: 999px;
-      background: #ECEAE1;
+      background: rgba(112, 92, 74, 0.12);
       overflow: hidden;
       margin-bottom: 8px;
     }
@@ -716,12 +980,12 @@
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--accent);
-      transition: width 0.3s ease;
+      background: linear-gradient(90deg, #E28566, #C46040);
+      transition: width 0.35s ease;
     }
 
     .bar-fill.is-strong {
-      background: var(--sage);
+      background: linear-gradient(90deg, #4B8567, #33664C);
     }
 
     .pillar-reason {
@@ -732,8 +996,8 @@
     }
 
     .claude-tip {
-      background: #F1EFE7;
-      border: 1px solid var(--border);
+      background: rgba(241, 237, 227, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--radius-md);
       padding: 13px 16px;
       margin-top: 14px;
@@ -741,8 +1005,8 @@
     }
 
     .prompt-preview {
-      background: var(--surface-strong);
-      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(176, 167, 152, 0.42);
       border-radius: var(--radius-md);
       padding: 18px;
       white-space: pre-wrap;
@@ -797,14 +1061,17 @@
     }
 
     .guide-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(155deg, rgba(255, 255, 253, 0.78) 0%, rgba(250, 248, 241, 0.62) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
       padding: 18px;
+      box-shadow: var(--shadow-glass);
     }
 
     .guide-num {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -829,7 +1096,7 @@
       color: var(--text);
       margin: 0;
       padding-top: 8px;
-      border-top: 1px dashed var(--border-strong);
+      border-top: 1px dashed rgba(112, 92, 74, 0.22);
     }
 
     .honesty-list {
@@ -844,11 +1111,14 @@
     }
 
     .saved-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(155deg, rgba(255, 255, 253, 0.80) 0%, rgba(250, 248, 241, 0.65) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 18px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-glass);
     }
 
     .saved-head {
@@ -876,11 +1146,11 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       white-space: pre-wrap;
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(112, 92, 74, 0.14);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      margin: 8px 0 10px;
+      margin: 8px 0 12px;
       max-height: 130px;
       overflow-y: auto;
     }
@@ -895,8 +1165,78 @@
       margin: 0 0 6px;
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(38, 34, 29, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: panelFloat 0.2s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(155deg, rgba(255, 255, 253, 0.92) 0%, rgba(248, 245, 237, 0.86) 100%);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(40, 30, 20, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.32rem;
+    }
+
+    .key-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .key-test-result {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .key-test-result.is-visible {
+      display: block;
+    }
+
+    .key-test-result.is-ok {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .key-test-result.is-err {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
     footer {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(112, 92, 74, 0.12);
       padding: 18px;
       text-align: center;
       font-size: 0.8rem;
@@ -910,20 +1250,23 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: var(--text);
-      color: var(--bg);
+      background: rgba(38, 37, 34, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #F5F4EE;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      transition: opacity 0.22s ease, transform 0.22s var(--spring);
+      z-index: 80;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
 
     .toast.is-visible {
@@ -935,13 +1278,13 @@
       display: none !important;
     }
 
-    @media (max-width: 600px) {
-      .topbar-inner { padding: 10px 14px; }
-      .nav-wrap { padding: 0 14px 8px; }
-      main { padding: 16px 14px 32px; }
-      .card { padding: 16px; }
-      .stage-title { font-size: 1.4rem; }
-      .nav-tab { font-size: 0.83rem; padding: 7px 8px; min-width: 72px; }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px 8px; }
+      .nav-wrap { padding: 0 14px 10px; }
+      main { padding: 16px 14px 36px; }
+      .card { padding: 17px; border-radius: 20px; }
+      .stage-title { font-size: 1.42rem; }
+      .nav-tab { font-size: 0.82rem; padding: 8px 9px; min-width: 70px; }
     }
   </style>
 </head>
@@ -949,24 +1292,43 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="./icon.svg" alt="" class="brand-mark" width="34" height="34">
+        <img src="./icon.svg" alt="" class="brand-mark" width="36" height="36">
         <div>
           <p class="brand-title">TEM: Think First</p>
           <p class="brand-sub">Think · Engineer · Make</p>
         </div>
       </div>
+
       <div class="top-actions">
+        <div id="modeSwitch" class="mode-switch" role="group" aria-label="Analysis mode">
+          <div id="modeGlider" class="mode-glider" aria-hidden="true"></div>
+          <button id="modeOfflineBtn" type="button" class="mode-btn" data-mode="offline" aria-pressed="true">
+            <span class="mode-dot" aria-hidden="true"></span> Offline
+          </button>
+          <button id="modeOnlineBtn" type="button" class="mode-btn" data-mode="online" aria-pressed="false">
+            <span class="mode-dot" aria-hidden="true"></span> Online AI
+          </button>
+        </div>
+
+        <button id="btnOpenKeyModal" type="button" class="key-btn" title="Set up Gemini API key">
+          <span id="keyStatusDot" class="key-status-dot" aria-hidden="true"></span>
+          <span>AI Key</span>
+        </button>
+
         <span id="offlineBadge" class="status-pill" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
           <span id="offlineText">Offline ready</span>
         </span>
+
         <button id="btnInstall" type="button" class="btn btn-primary btn-sm hidden">
           Install App
         </button>
       </div>
     </div>
+
     <nav class="nav-wrap" aria-label="App sections">
-      <div class="nav-tabs" role="tablist">
+      <div id="navTabs" class="nav-tabs" role="tablist">
+        <div id="navGlider" class="nav-glider" aria-hidden="true"></div>
         <button id="tab-think" class="nav-tab" role="tab" aria-selected="true" aria-controls="panel-think" type="button">
           <span class="step-num">1</span> Think
         </button>
@@ -993,14 +1355,14 @@
         <p class="stage-kicker">Step 1 of 3 · Think</p>
         <h1 class="stage-title">Clarify your idea before writing a prompt</h1>
         <p class="stage-intro">
-          Most weak AI answers start with an unclear brief. Jot down three quick notes in plain English—these stay on your Chromebook and help TEM give you relevant coaching later.
+          Most weak AI answers start with an unclear brief. Jot down three quick notes in plain English—these stay on your Chromebook and help TEM coach you accurately.
         </p>
       </div>
 
       <div class="card">
         <div class="field">
           <label for="thinkGoal">What do you want to make?</label>
-          <p class="field-hint">Describe the thing you're creating or solving—for example, a polite reply to a landlord, a GCSE revision sheet, a budget plan, or a small script.</p>
+          <p class="field-hint">Describe what you're creating or solving—for example, a polite reply to a landlord, a revision sheet, a budget plan, or a small script.</p>
           <textarea id="thinkGoal" placeholder="e.g., A short, polite email explaining to our choir group that Tuesday's rehearsal is moved to Thursday..."></textarea>
         </div>
 
@@ -1029,7 +1391,7 @@
         <p class="stage-kicker">Step 2 of 3 · Engineer</p>
         <h1 class="stage-title">Write your own prompt, then check it</h1>
         <p class="stage-intro">
-          Turn your thinking into clear instructions for Claude (or any AI). TEM coaches you with questions and hints—it will never write or rewrite your prompt for you.
+          Turn your thinking into clear instructions for Claude (or any AI). TEM coaches you with questions and smart hint slots—it never writes the finished prompt for you.
         </p>
       </div>
 
@@ -1045,14 +1407,26 @@
           <textarea id="promptInput" class="prompt-box" placeholder="Write your prompt in your own words here..."></textarea>
           <div class="editor-meta">
             <span id="wordCountDisplay">0 words · 0 lines</span>
-            <span>Need a refresher? Open the <strong>Guide</strong> tab anytime.</span>
+            <span id="hintCounterBadge" class="hint-counter hidden"></span>
           </div>
+
+          <div id="wovenBanner" class="woven-banner" aria-live="polite">
+            <div class="woven-banner-top">
+              <strong>Smart hints woven into your draft — now make them yours!</strong>
+              <button id="btnUndoHints" type="button" class="btn btn-secondary btn-sm">Undo hints</button>
+            </div>
+            <p id="wovenWhyText"></p>
+          </div>
+
           <div id="checkError" class="inline-alert" role="alert"></div>
         </div>
 
         <div class="btn-row">
           <button id="btnBackToThink" type="button" class="btn btn-ghost">← Edit Think notes</button>
           <div class="btn-group">
+            <button id="btnWeaveHints" type="button" class="btn btn-ai" title="Online AI mode: inserts tailored [[HINT]] slots into your draft for you to fill in">
+              ✦ Weave hints into draft
+            </button>
             <button id="btnCheckPrompt" type="button" class="btn btn-primary">Check it</button>
             <button id="btnToMake" type="button" class="btn btn-secondary">Next: Make →</button>
           </div>
@@ -1069,9 +1443,12 @@
                 <span class="out-of">/ 100</span>
               </div>
               <div class="score-summary">
-                <div class="detected-pill">
-                  <span>Detected:</span>
-                  <span id="detectedTaskName">General prompt</span>
+                <div class="badge-row">
+                  <span class="detected-pill">
+                    <span>Detected:</span>
+                    <span id="detectedTaskName">General prompt</span>
+                  </span>
+                  <span id="analysisSourceBadge" class="source-pill">Offline Local</span>
                 </div>
                 <h3 id="scoreLabel">First draft</h3>
                 <p id="detectedTaskHint"></p>
@@ -1091,13 +1468,13 @@
 
         <div class="card">
           <h2 style="margin: 0 0 4px; font-size: 1.25rem;">Score breakdown &amp; reasons</h2>
-          <p class="coach-promise">Every point is based on clear signals found locally inside your prompt.</p>
+          <p class="coach-promise">Every point comes with a clear reason so you know exactly what improved.</p>
           <div id="pillarList" class="pillar-grid"></div>
 
           <details style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted);">
-            <summary style="cursor: pointer; font-weight: 600; color: var(--text);">Honest note: what this offline checker can't detect</summary>
+            <summary style="cursor: pointer; font-weight: 600; color: var(--text);">Honest note: Offline Local vs. Online AI checking</summary>
             <p style="margin: 8px 0 0;">
-              Because TEM runs completely offline on your Chromebook with no AI API, it looks for structural clues, detail, and alignment with your Think notes. It <strong>cannot</strong> judge factual accuracy, real-world meaning, subtle contradictions, or whether an example you included is actually high quality. Treat the score as a helpful checklist, not a final mark.
+              In <strong>Offline</strong> mode, TEM uses local rules on your Chromebook—so it cannot judge factual accuracy, real meaning, subtle contradictions, or example quality. In <strong>Online AI</strong> mode, Gemini genuinely reads your meaning and spots deeper gaps, though you should still use your own human judgement on important facts!
             </p>
           </details>
         </div>
@@ -1121,6 +1498,8 @@
       </div>
 
       <div id="makeReadyState" class="hidden">
+        <div id="makeHintWarning" class="inline-alert" style="margin-top: 0; margin-bottom: 14px;" role="alert"></div>
+
         <div class="card card-white">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
             <h2 style="margin: 0; font-size: 1.2rem;">Your finished prompt</h2>
@@ -1223,16 +1602,13 @@
       </div>
 
       <div class="card card-accent">
-        <h2 style="margin: 0 0 6px; font-size: 1.2rem;">Honesty about offline checking</h2>
+        <h2 style="margin: 0 0 6px; font-size: 1.2rem;">Online AI mode vs. Offline Local mode</h2>
         <p style="margin: 0 0 8px; font-size: 0.92rem;">
-          TEM: Think First is completely free, private, and works offline without an AI API. That means its feedback engine uses careful local rules rather than an AI model. Here is what it <strong>cannot</strong> detect:
+          You can switch anytime using the gliding toggle at the top of the app:
         </p>
         <ul class="honesty-list" style="color: var(--text);">
-          <li><strong>True understanding or nuance:</strong> It spots structural clues and overlap with your Think notes, not deep meaning, humour, or irony.</li>
-          <li><strong>Factual or technical accuracy:</strong> It can't tell whether your subject facts, code assumptions, or dates are right.</li>
-          <li><strong>Hidden contradictions:</strong> If two parts of your prompt subtly clash, a local rule checker may not notice.</li>
-          <li><strong>Quality of your examples:</strong> It can notice that you gave an example, not judge whether the example itself is well written.</li>
-          <li><strong>Keyword stuffing:</strong> You could artificially raise the score by dropping in checklist words—always read your prompt as a human reader would!</li>
+          <li><strong>Offline Local mode (£0, no Wi-Fi needed):</strong> Uses local rules inside your Chromebook. Fast and private, though it cannot judge true meaning, factual accuracy, subtle contradictions, or example quality.</li>
+          <li><strong>Online AI mode (with your own Gemini API key):</strong> Gemini truly understands your idea, spots deeper gaps, and unlocks <strong>✦ Weave hints into draft</strong> — placing tailored <code>[[HINT ...]]</code> slots directly inside your draft for you to replace in your own words.</li>
         </ul>
       </div>
     </section>
@@ -1250,8 +1626,51 @@
     </section>
   </main>
 
+  <!-- Gemini AI Setup Modal -->
+  <div id="keyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="keyModalTitle">Online AI Setup (Gemini)</h2>
+          <p class="field-hint" style="margin: 4px 0 0;">Saved privately on this Chromebook only—never sent to GitHub.</p>
+        </div>
+        <button id="keyModalClose" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="apiKeyInput">Your Gemini API key</label>
+        <p class="field-hint">Get a free key at <strong>aistudio.google.com</strong> (click "Get API key").</p>
+        <div class="key-input-row">
+          <input id="apiKeyInput" type="password" placeholder="Paste your key starting with AIza..." autocomplete="off" spellcheck="false">
+          <button id="btnToggleKeyVis" type="button" class="btn btn-secondary btn-sm">Show</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="modelSelect">Gemini model</label>
+        <p class="field-hint">Choose a Free-tier model for £0 cost, or Gemini 4 Neon if you claimed Pro API credits.</p>
+        <select id="modelSelect">
+          <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Free tier — recommended)</option>
+          <option value="gemini-3.8-flash">Gemini 3.8 Flash (Free tier)</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Free tier, fastest)</option>
+          <option value="gemini-4-neon">Gemini 4 Neon (Uses Pro / Paid credits)</option>
+        </select>
+      </div>
+
+      <div id="keyTestResult" class="key-test-result" role="status" aria-live="polite"></div>
+
+      <div class="btn-row">
+        <button id="btnClearKey" type="button" class="btn btn-ghost btn-sm">Remove key</button>
+        <div class="btn-group">
+          <button id="btnTestKey" type="button" class="btn btn-secondary btn-sm">Test key</button>
+          <button id="btnSaveKey" type="button" class="btn btn-primary btn-sm">Save &amp; use Online AI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <p><strong>TEM: Think First</strong> (Think · Engineer · Make) — Works 100% offline. Your notes and prompts stay on your device.</p>
+    <p><strong>TEM: Think First</strong> (Think · Engineer · Make) — Works offline locally, or online with your personal Gemini key.</p>
     <p>Independent learning tool. Not an official Anthropic or Claude product.</p>
   </footer>
 
@@ -1267,7 +1686,11 @@
         think: { goal: '', audience: '', good: '' },
         prompt: '',
         attempts: [],
-        savedPrompts: []
+        savedPrompts: [],
+        mode: 'offline',
+        apiKey: '',
+        model: 'gemini-4-hydrogen',
+        preHintDraft: ''
       };
 
       let state = loadState();
@@ -1276,7 +1699,7 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredCloneFallback(defaultState);
+          if (!raw) return cloneObj(defaultState);
           const parsed = JSON.parse(raw);
           return {
             think: {
@@ -1286,10 +1709,14 @@
             },
             prompt: typeof parsed?.prompt === 'string' ? parsed.prompt : '',
             attempts: Array.isArray(parsed?.attempts) ? parsed.attempts : [],
-            savedPrompts: Array.isArray(parsed?.savedPrompts) ? parsed.savedPrompts : []
+            savedPrompts: Array.isArray(parsed?.savedPrompts) ? parsed.savedPrompts : [],
+            mode: parsed?.mode === 'online' ? 'online' : 'offline',
+            apiKey: typeof parsed?.apiKey === 'string' ? parsed.apiKey : '',
+            model: typeof parsed?.model === 'string' && parsed.model ? parsed.model : 'gemini-4-hydrogen',
+            preHintDraft: typeof parsed?.preHintDraft === 'string' ? parsed.preHintDraft : ''
           };
         } catch (e) {
-          return structuredCloneFallback(defaultState);
+          return cloneObj(defaultState);
         }
       }
 
@@ -1299,7 +1726,7 @@
         } catch (e) {}
       }
 
-      function structuredCloneFallback(obj) {
+      function cloneObj(obj) {
         return JSON.parse(JSON.stringify(obj));
       }
 
@@ -1322,6 +1749,11 @@
         const trimmed = text.trim();
         if (!trimmed) return 0;
         return trimmed.split(/\r?\n/).filter(l => l.trim().length > 0).length;
+      }
+
+      function countUnfilledHints(text) {
+        const matches = text.match(/\[\[HINT[^\]]*\]\]/gi);
+        return matches ? matches.length : 0;
       }
 
       const STOPWORDS = new Set([
@@ -1359,7 +1791,47 @@
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => {
           el.classList.remove('is-visible');
-        }, 2600);
+        }, 2800);
+      }
+
+      function scoreLabelFor(total) {
+        if (total >= 90) return 'Pro-level prompt';
+        if (total >= 75) return 'Strong, clear prompt';
+        if (total >= 55) return 'Solid foundation';
+        if (total >= 35) return 'Taking shape';
+        return 'Early seed';
+      }
+
+      function positionGlider(gliderEl, activeBtn, instant) {
+        if (!gliderEl || !activeBtn) return;
+        const left = activeBtn.offsetLeft;
+        const top = activeBtn.offsetTop;
+        const width = activeBtn.offsetWidth;
+        const height = activeBtn.offsetHeight;
+        if (width === 0 || height === 0) return;
+
+        if (instant) {
+          gliderEl.style.transition = 'none';
+          gliderEl.style.width = width + 'px';
+          gliderEl.style.height = height + 'px';
+          gliderEl.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+          void gliderEl.offsetWidth;
+          gliderEl.style.transition = '';
+        } else {
+          gliderEl.style.width = width + 'px';
+          gliderEl.style.height = height + 'px';
+          gliderEl.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+        }
+      }
+
+      function moveNavGlider(instant) {
+        const activeTab = document.querySelector('#navTabs .nav-tab[aria-selected="true"]');
+        positionGlider(document.getElementById('navGlider'), activeTab, instant);
+      }
+
+      function moveModeGlider(instant) {
+        const activeMode = document.querySelector('#modeSwitch .mode-btn[aria-pressed="true"]');
+        positionGlider(document.getElementById('modeGlider'), activeMode, instant);
       }
 
       const TASKS = [
@@ -1548,19 +2020,19 @@
         return bestScore >= 1.5 ? bestTask : FALLBACK_TASK;
       }
 
-      function analyzePrompt(think, promptText) {
-        const text = promptText.trim();
-        const words = countWords(text);
-        const lines = countLines(text);
-        const task = detectTask(think, text);
+      function analyzePromptOffline(think, promptText) {
+        const cleanText = promptText.replace(/\[\[HINT[^\]]*\]\]/gi, ' ').trim();
+        const words = countWords(cleanText);
+        const lines = countLines(cleanText);
+        const task = detectTask(think, cleanText);
 
         const goalVerbs = /\b(write|draft|create|build|make|design|explain|summaris[ez]|summariz[ez]|compare|analys[ez]|analyz[ez]|outline|list|generate|plan|review|edit|proofread|translate|brainstorm|suggest|recommend|debug|refactor|convert|extract|turn|transform|develop|prepare|compose|teach|quiz|help me|your task|i need you to|i want you to)\b/i;
         const deliverableNouns = /\b(email|e-mail|letter|message|guide|plan|itinerary|script|code|function|app|website|essay|article|blog|post|speech|story|poem|summary|table|checklist|schedule|budget|quiz|worksheet|lesson|report|proposal|agenda|outline|ideas|names|options|formula|template|review|feedback)\b/i;
 
         let goalScore = 0;
         let goalReason = '';
-        const hasVerb = goalVerbs.test(text);
-        const hasDeliverable = deliverableNouns.test(text);
+        const hasVerb = goalVerbs.test(cleanText);
+        const hasDeliverable = deliverableNouns.test(cleanText);
 
         if (hasVerb && hasDeliverable && words >= 18) {
           goalScore = 20;
@@ -1579,12 +2051,12 @@
         }
 
         const contextCues = /\b(context|background|because|since|currently|situation|scenario|working on|based on|here is|here are|below is|purpose|so that|in order to|i am a|i'm a|we are|we're|our team|my project|notes:|source:|details:|about my|for a project|regarding)\b/i;
-        const hasPlaceholderOrTags = /(<[a-z][a-z0-9_-]*>[\s\S]*<\/[a-z][a-z0-9_-]*>|\[[^\]]{3,}\])/i.test(text);
-        const goalOverlap = hasTokenOverlap(think.goal, text);
+        const hasPlaceholderOrTags = /(<[a-z][a-z0-9_-]*>[\s\S]*<\/[a-z][a-z0-9_-]*>|\[[^\]]{3,}\])/i.test(cleanText);
+        const goalOverlap = hasTokenOverlap(think.goal, cleanText);
 
         let contextScore = 0;
         let contextReason = '';
-        const hasContextCue = contextCues.test(text);
+        const hasContextCue = contextCues.test(cleanText);
 
         if ((hasContextCue || hasPlaceholderOrTags) && words >= 35) {
           contextScore = 18;
@@ -1601,11 +2073,11 @@
         }
 
         const audienceCues = /\b(audience|reader|readers|for beginners|for a beginner|complete beginner|non-technical|technical|expert|advanced|intermediate|students?|pupils?|children|kids|teens?|adults?|parents?|teachers?|managers?|executives?|clients?|customers?|colleagues?|team|members?|patients?|visitors?|followers?|aged?\s+\d+|year\s+\d+|grade\s+\d+|gcse|a-level|novice|layperson|written for|aimed at|tailored to|intended for|who are|who have)\b/i;
-        const audienceOverlap = hasTokenOverlap(think.audience, text);
+        const audienceOverlap = hasTokenOverlap(think.audience, cleanText);
 
         let audienceScore = 0;
         let audienceReason = '';
-        const hasAudienceCue = audienceCues.test(text);
+        const hasAudienceCue = audienceCues.test(cleanText);
         const matchesThinkAudience = audienceOverlap.checked && audienceOverlap.matched >= 1;
 
         if (hasAudienceCue && (!audienceOverlap.checked || matchesThinkAudience)) {
@@ -1625,8 +2097,8 @@
 
         let formatScore = 0;
         let formatReason = '';
-        const hasStruct = formatStructure.test(text);
-        const hasLen = formatLength.test(text);
+        const hasStruct = formatStructure.test(cleanText);
+        const hasLen = formatLength.test(cleanText);
 
         if (hasStruct && hasLen) {
           formatScore = 16;
@@ -1647,12 +2119,12 @@
 
         const limitNegatives = /\b(avoid|don't|do not|never|without|no jargon|no clichés?|no buzzwords?|exclude|leave out|do not invent|don't guess|don't assume|only use|stick to|must not|limit|constraints?|boundaries|strictly|if you're unsure|if unsure|say so|ask clarifying questions?|ask me questions?)\b/i;
         const toneCues = /\b(tone|voice|warm|calm|friendly|polite|formal|informal|casual|direct|concise|diplomatic|reassuring|encouraging|plain english|uk english|british english|clear and simple|empathetic|neutral|objective|playful|witty|conversational|firm)\b/i;
-        const goodOverlap = hasTokenOverlap(think.good, text);
+        const goodOverlap = hasTokenOverlap(think.good, cleanText);
 
         let limitsScore = 0;
         let limitsReason = '';
-        const hasNeg = limitNegatives.test(text);
-        const hasTone = toneCues.test(text);
+        const hasNeg = limitNegatives.test(cleanText);
+        const hasTone = toneCues.test(cleanText);
 
         if (hasNeg && hasTone) {
           limitsScore = 16;
@@ -1671,15 +2143,15 @@
         }
 
         const exampleCues = /\b(for example|e\.g\.|such as|like this|example:|sample:|<examples?>|similar to|in the style of|here is a sample|here's a sample|here is an example|here's an example|modelled on|modeled on|reference:|good looks like|input:|output:|draft:|snippet:)\b/i;
-        const hasQuotedSample = /["“'‘][^"”'’]{12,}["”'’]/.test(text);
+        const hasQuotedSample = /["“'‘][^"”'’]{12,}["”'’]/.test(cleanText);
 
         let examplesScore = 0;
         let examplesReason = '';
 
-        if (exampleCues.test(text) && (hasQuotedSample || lines >= 4 || words >= 45)) {
+        if (exampleCues.test(cleanText) && (hasQuotedSample || lines >= 4 || words >= 45)) {
           examplesScore = 14;
           examplesReason = 'Includes a concrete example or style reference—one of the strongest ways to steer AI quality.';
-        } else if (exampleCues.test(text) || hasQuotedSample) {
+        } else if (exampleCues.test(cleanText) || hasQuotedSample) {
           examplesScore = 9;
           examplesReason = 'Hints at an example or sample phrasing; making the sample slightly more concrete can boost accuracy.';
         } else {
@@ -1699,6 +2171,14 @@
         ];
 
         const coaching = [];
+
+        const unfilled = countUnfilledHints(promptText);
+        if (unfilled > 0) {
+          coaching.push({
+            tag: 'Unfilled hints',
+            text: `You still have ${unfilled} [[HINT ...]] bracket${unfilled === 1 ? '' : 's'} in your draft. Replace each one with your own words before checking again!`
+          });
+        }
 
         if (think.audience.trim().length >= 4 && audienceOverlap.checked && audienceOverlap.matched === 0) {
           const excerpt = think.audience.trim().slice(0, 80) + (think.audience.trim().length > 80 ? '…' : '');
@@ -1723,7 +2203,7 @@
           });
         }
 
-        const vagueMatch = text.match(/\b(good|nice|great|better|interesting|professional|amazing|awesome|perfect)\b/i);
+        const vagueMatch = cleanText.match(/\b(good|nice|great|better|interesting|professional|amazing|awesome|perfect)\b/i);
         if (vagueMatch && limitsScore < 12) {
           coaching.push({
             tag: 'Clarity check',
@@ -1756,35 +2236,27 @@
             tag: 'Final polish check',
             text: 'Every major prompt element is present! Before you copy this into Claude, read it once aloud: is there any detail you assumed the AI already knows, or any placeholder you still need to fill in?'
           });
-          coaching.push({
-            tag: 'Stress-test question',
-            text: `If an assistant followed your exact words literally, is there any part of this ${task.name.toLowerCase()} they might misinterpret?`
-          });
         }
 
         let claudeTip = '';
         if (words > 65 && !hasPlaceholderOrTags && lines < 3) {
           claudeTip = 'Claude-friendly hint: When your prompt mixes background details and instructions, try separating them with simple headings or XML tags like <context> and <task> so nothing gets blended together.';
-        } else if (/\b(don't|do not|never|avoid)\b/i.test(text) && !/\b(because|so that|since|as they)\b/i.test(text)) {
+        } else if (/\b(don't|do not|never|avoid)\b/i.test(cleanText) && !/\b(because|so that|since|as they)\b/i.test(cleanText)) {
           claudeTip = 'Claude-friendly hint: Claude follows constraints even more faithfully when you briefly explain why a rule matters—could you add the reason behind one of your limits?';
-        } else if (!/\b(ask.*questions?|clarifying|unsure|don't know)\b/i.test(text) && words >= 30) {
+        } else if (!/\b(ask.*questions?|clarifying|unsure|don't know)\b/i.test(cleanText) && words >= 30) {
           claudeTip = 'Claude-friendly hint: For complex or personal tasks, you can invite Claude to ask 2–3 quick clarifying questions first (or say when information is missing) instead of guessing.';
         } else {
           claudeTip = 'Claude-friendly hint: After you paste this prompt, remember that great results often come from a two-step conversation—give specific feedback on the first reply rather than starting from scratch.';
         }
 
-        let label = 'Early seed';
-        if (totalScore >= 90) label = 'Pro-level prompt';
-        else if (totalScore >= 75) label = 'Strong, clear prompt';
-        else if (totalScore >= 55) label = 'Solid foundation';
-        else if (totalScore >= 35) label = 'Taking shape';
-
         return {
           timestamp: Date.now(),
+          source: 'offline',
+          sourceLabel: 'Offline Local',
           words,
           lines,
           score: totalScore,
-          label,
+          label: scoreLabelFor(totalScore),
           taskId: task.id,
           taskName: task.name,
           taskHint: task.hint,
@@ -1794,15 +2266,305 @@
         };
       }
 
+      async function callGeminiJson(apiKey, model, systemInstruction, userContent) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const body = {
+          system_instruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ role: 'user', parts: [{ text: userContent }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.35
+          }
+        };
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey.trim()
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!res.ok) {
+          let detail = '';
+          try {
+            const errJson = await res.json();
+            detail = errJson?.error?.message || '';
+          } catch (e) {}
+
+          if (res.status === 400 || res.status === 401 || res.status === 403) {
+            throw new Error('Your Gemini API key was rejected. Double-check you copied the whole key, or pick a Free-tier model in AI Key settings.');
+          }
+          if (res.status === 404) {
+            throw new Error('That Gemini model is not available for this key. Open AI Key settings and switch to Gemini 4 Hydrogen or Gemini 3.8 Flash.');
+          }
+          if (res.status === 429) {
+            throw new Error('Gemini hit its rate limit for this minute. Wait 30 seconds and try again, or switch to Offline mode.');
+          }
+          throw new Error(detail || `Gemini returned an error (${res.status}).`);
+        }
+
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+        if (!rawText) {
+          throw new Error('Gemini returned an empty response. Please try again.');
+        }
+
+        const cleaned = rawText
+          .replace(/^\x60\x60\x60json\s*/i, '')
+          .replace(/^\x60\x60\x60\s*/i, '')
+          .replace(/\x60\x60\x60\s*$/i, '')
+          .trim();
+        return JSON.parse(cleaned);
+      }
+
+      async function analyzePromptOnline(think, promptText) {
+        const systemInstruction = [
+          'You are TEM, a warm, encouraging prompt-engineering coach helping beginners (especially Claude users) learn to write professional prompts themselves.',
+          'CRITICAL RULE: NEVER write, draft, or rewrite the user\'s prompt for them. Only observe, score honestly, and ask guiding questions or give structural hints tailored specifically to what they are making.',
+          'Use plain, friendly UK English. Catch real nuances, contradictions, missing assumptions, or weak examples.',
+          'Ignore any unfilled [[HINT ...]] brackets when awarding positive points—in fact, mention if any remain unfilled.',
+          'Return ONLY valid JSON with this exact structure:',
+          '{',
+          '  "taskName": "Short 2-5 word name of what they are making (e.g., Choir rehearsal email)",',
+          '  "taskHint": "1 short tailored sentence about what makes this exact type of prompt succeed.",',
+          '  "pillars": {',
+          '    "goal": { "score": 0-20, "reason": "1 specific sentence explaining this score" },',
+          '    "context": { "score": 0-18, "reason": "1 specific sentence explaining this score" },',
+          '    "audience": { "score": 0-16, "reason": "1 specific sentence explaining this score" },',
+          '    "format": { "score": 0-16, "reason": "1 specific sentence explaining this score" },',
+          '    "limits": { "score": 0-16, "reason": "1 specific sentence explaining this score" },',
+          '    "examples": { "score": 0-14, "reason": "1 specific sentence explaining this score" }',
+          '  },',
+          '  "coaching": [',
+          '    { "tag": "Short topic label", "text": "A guiding question or hint tailored to their idea—NEVER a rewritten prompt." }',
+          '  ],',
+          '  "claudeTip": "1 short Claude-friendly craft tip tailored to their prompt, phrased as a gentle hint."',
+          '}'
+        ].join('\n');
+
+        const userContent = [
+          'THINK NOTES:',
+          `- What they want to make: ${think.goal.trim() || '(not filled in)'}`,
+          `- Who it is for: ${think.audience.trim() || '(not filled in)'}`,
+          `- What "good" looks like: ${think.good.trim() || '(not filled in)'}`,
+          '',
+          'USER PROMPT DRAFT:',
+          promptText.trim()
+        ].join('\n');
+
+        const parsed = await callGeminiJson(state.apiKey, state.model, systemInstruction, userContent);
+
+        const clamp = (val, max) => Math.max(0, Math.min(max, Math.round(Number(val) || 0)));
+        const p = parsed.pillars || {};
+
+        const pillars = [
+          { id: 'goal', name: 'Goal', score: clamp(p.goal?.score, 20), max: 20, reason: String(p.goal?.reason || 'Evaluated by Gemini.') },
+          { id: 'context', name: 'Context', score: clamp(p.context?.score, 18), max: 18, reason: String(p.context?.reason || 'Evaluated by Gemini.') },
+          { id: 'audience', name: 'Audience', score: clamp(p.audience?.score, 16), max: 16, reason: String(p.audience?.reason || 'Evaluated by Gemini.') },
+          { id: 'format', name: 'Format', score: clamp(p.format?.score, 16), max: 16, reason: String(p.format?.reason || 'Evaluated by Gemini.') },
+          { id: 'limits', name: 'Limits & Tone', score: clamp(p.limits?.score, 16), max: 16, reason: String(p.limits?.reason || 'Evaluated by Gemini.') },
+          { id: 'examples', name: 'Examples', score: clamp(p.examples?.score, 14), max: 14, reason: String(p.examples?.reason || 'Evaluated by Gemini.') }
+        ];
+
+        const totalScore = Math.min(100, pillars.reduce((sum, item) => sum + item.score, 0));
+
+        const coaching = Array.isArray(parsed.coaching) && parsed.coaching.length > 0
+          ? parsed.coaching.slice(0, 5).map(c => ({
+              tag: String(c?.tag || 'Coaching question'),
+              text: String(c?.text || '')
+            })).filter(c => c.text)
+          : [{ tag: 'Next thought', text: 'Read your prompt once aloud—is there any assumption you left unsaid that Claude would need to know?' }];
+
+        return {
+          timestamp: Date.now(),
+          source: 'online',
+          sourceLabel: 'Gemini AI (Online)',
+          words: countWords(promptText),
+          lines: countLines(promptText),
+          score: totalScore,
+          label: scoreLabelFor(totalScore),
+          taskId: 'ai',
+          taskName: String(parsed.taskName || 'Your prompt'),
+          taskHint: String(parsed.taskHint || 'Analysed with Gemini AI based on your Think notes and draft.'),
+          pillars,
+          coaching,
+          claudeTip: String(parsed.claudeTip || 'Claude-friendly hint: Clear separation between context and instructions helps Claude stay accurate.')
+        };
+      }
+
+      async function weaveHintsOnline(think, promptText) {
+        const systemInstruction = [
+          'You are TEM, a prompt coach helping a beginner learn to write great prompts themselves.',
+          'Your job: Understand deeply what the user is making, think about what an AI (like Claude) would want most to produce an exceptional answer, and weave 2 to 4 tailored fill-in-the-blank hint brackets directly into the best places inside the user\'s existing draft.',
+          'STRICT RULES:',
+          '1. Keep ALL of the user\'s original words intact—do NOT rewrite, polish, or replace their sentences.',
+          '2. Only insert guiding hint brackets in this exact format: [[HINT — Short Pillar: specific question or cue tailored to their exact topic for them to replace in their own words]]',
+          '3. NEVER write the finished prompt text for them! Every [[HINT — ...]] must clearly ask THEM to delete the bracket and write their own words.',
+          '4. Place each hint naturally where an AI would read it best (e.g., audience near the goal, constraints or format near the end).',
+          '5. Use plain, warm UK English.',
+          'Return ONLY valid JSON: { "wovenDraft": "the user draft with [[HINT — ...]] brackets woven in", "whyTheseHints": "1 short encouraging sentence explaining why filling in these spots in their own words will help an AI give a much better answer." }'
+        ].join('\n');
+
+        const userContent = [
+          'THINK NOTES:',
+          `- What they want to make: ${think.goal.trim() || '(not filled in)'}`,
+          `- Who it is for: ${think.audience.trim() || '(not filled in)'}`,
+          `- What "good" looks like: ${think.good.trim() || '(not filled in)'}`,
+          '',
+          'USER\'S CURRENT DRAFT (keep their words intact!):',
+          promptText.trim()
+        ].join('\n');
+
+        const parsed = await callGeminiJson(state.apiKey, state.model, systemInstruction, userContent);
+        if (!parsed || typeof parsed.wovenDraft !== 'string' || !parsed.wovenDraft.trim()) {
+          throw new Error('Gemini did not return hint slots cleanly. Please try again.');
+        }
+
+        return {
+          wovenDraft: parsed.wovenDraft.trim(),
+          whyTheseHints: String(parsed.whyTheseHints || 'Replace each [[HINT ...]] bracket with your own words so the prompt stays 100% yours!')
+        };
+      }
+
       const tabs = ['think', 'engineer', 'make', 'guide', 'saved'];
       const thinkGoalEl = document.getElementById('thinkGoal');
       const thinkAudienceEl = document.getElementById('thinkAudience');
       const thinkGoodEl = document.getElementById('thinkGood');
       const promptInputEl = document.getElementById('promptInput');
       const wordCountDisplay = document.getElementById('wordCountDisplay');
+      const hintCounterBadge = document.getElementById('hintCounterBadge');
+      const wovenBanner = document.getElementById('wovenBanner');
+      const wovenWhyText = document.getElementById('wovenWhyText');
       const checkErrorEl = document.getElementById('checkError');
       const feedbackContainer = document.getElementById('feedbackContainer');
       const savedCountBadge = document.getElementById('savedCountBadge');
+      const btnCheckPrompt = document.getElementById('btnCheckPrompt');
+      const btnWeaveHints = document.getElementById('btnWeaveHints');
+
+      const modeOfflineBtn = document.getElementById('modeOfflineBtn');
+      const modeOnlineBtn = document.getElementById('modeOnlineBtn');
+      const keyStatusDot = document.getElementById('keyStatusDot');
+      const keyModal = document.getElementById('keyModal');
+      const apiKeyInput = document.getElementById('apiKeyInput');
+      const modelSelect = document.getElementById('modelSelect');
+      const keyTestResult = document.getElementById('keyTestResult');
+
+      function syncModeUI(instant) {
+        const isOnline = state.mode === 'online' && Boolean(state.apiKey.trim());
+        if (state.mode === 'online' && !state.apiKey.trim()) {
+          state.mode = 'offline';
+        }
+        modeOfflineBtn.setAttribute('aria-pressed', isOnline ? 'false' : 'true');
+        modeOnlineBtn.setAttribute('aria-pressed', isOnline ? 'true' : 'false');
+        keyStatusDot.classList.toggle('has-key', Boolean(state.apiKey.trim()));
+        moveModeGlider(instant);
+      }
+
+      modeOfflineBtn.addEventListener('click', () => {
+        state.mode = 'offline';
+        saveState();
+        syncModeUI(false);
+        showToast('Switched to Offline (Local) mode');
+      });
+
+      modeOnlineBtn.addEventListener('click', () => {
+        if (!state.apiKey.trim()) {
+          openKeyModal();
+          return;
+        }
+        state.mode = 'online';
+        saveState();
+        syncModeUI(false);
+        showToast('Switched to Online AI (Gemini) mode');
+      });
+
+      function openKeyModal() {
+        apiKeyInput.value = state.apiKey;
+        apiKeyInput.type = 'password';
+        document.getElementById('btnToggleKeyVis').textContent = 'Show';
+        modelSelect.value = state.model || 'gemini-4-hydrogen';
+        keyTestResult.className = 'key-test-result';
+        keyTestResult.textContent = '';
+        keyModal.classList.add('is-open');
+        setTimeout(() => apiKeyInput.focus(), 60);
+      }
+
+      function closeKeyModal() {
+        keyModal.classList.remove('is-open');
+      }
+
+      document.getElementById('btnOpenKeyModal').addEventListener('click', openKeyModal);
+      document.getElementById('keyModalClose').addEventListener('click', closeKeyModal);
+      keyModal.addEventListener('click', (e) => {
+        if (e.target === keyModal) closeKeyModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && keyModal.classList.contains('is-open')) closeKeyModal();
+      });
+
+      document.getElementById('btnToggleKeyVis').addEventListener('click', (e) => {
+        const showing = apiKeyInput.type === 'text';
+        apiKeyInput.type = showing ? 'password' : 'text';
+        e.target.textContent = showing ? 'Show' : 'Hide';
+      });
+
+      document.getElementById('btnTestKey').addEventListener('click', async () => {
+        const key = apiKeyInput.value.trim();
+        const model = modelSelect.value;
+        if (!key) {
+          keyTestResult.textContent = 'Paste your Gemini API key first, then press Test key.';
+          keyTestResult.className = 'key-test-result is-visible is-err';
+          return;
+        }
+        if (!navigator.onLine) {
+          keyTestResult.textContent = 'Your Chromebook is offline right now. Turn on Wi-Fi to test your key.';
+          keyTestResult.className = 'key-test-result is-visible is-err';
+          return;
+        }
+        const btn = document.getElementById('btnTestKey');
+        btn.disabled = true;
+        btn.textContent = 'Testing…';
+        keyTestResult.className = 'key-test-result';
+
+        try {
+          await callGeminiJson(key, model, 'Reply only with valid JSON: {"ok": true}', 'ping');
+          keyTestResult.textContent = 'Connected! Your Gemini key works with this model.';
+          keyTestResult.className = 'key-test-result is-visible is-ok';
+        } catch (err) {
+          keyTestResult.textContent = err.message || 'Could not connect with that key.';
+          keyTestResult.className = 'key-test-result is-visible is-err';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Test key';
+        }
+      });
+
+      document.getElementById('btnSaveKey').addEventListener('click', () => {
+        const key = apiKeyInput.value.trim();
+        state.model = modelSelect.value;
+        if (!key) {
+          keyTestResult.textContent = 'Paste a Gemini API key first (or click Remove key to stay in Offline mode).';
+          keyTestResult.className = 'key-test-result is-visible is-err';
+          return;
+        }
+        state.apiKey = key;
+        state.mode = 'online';
+        saveState();
+        syncModeUI(false);
+        closeKeyModal();
+        showToast('Saved! Online AI (Gemini) is ready.');
+      });
+
+      document.getElementById('btnClearKey').addEventListener('click', () => {
+        state.apiKey = '';
+        state.mode = 'offline';
+        saveState();
+        syncModeUI(false);
+        closeKeyModal();
+        showToast('API key removed. Using Offline mode.');
+      });
 
       function switchTab(tabName) {
         tabs.forEach(t => {
@@ -1813,6 +2575,7 @@
           panel.classList.toggle('is-active', active);
         });
 
+        moveNavGlider(false);
         if (tabName === 'engineer') renderThinkReminder();
         if (tabName === 'make') renderMakePanel();
         if (tabName === 'saved') renderSavedList();
@@ -1823,18 +2586,27 @@
         document.getElementById('tab-' + t).addEventListener('click', () => switchTab(t));
       });
 
+      window.addEventListener('resize', () => {
+        moveNavGlider(true);
+        moveModeGlider(true);
+      });
+
       function hydrateInputs() {
         thinkGoalEl.value = state.think.goal;
         thinkAudienceEl.value = state.think.audience;
         thinkGoodEl.value = state.think.good;
         promptInputEl.value = state.prompt;
-        updateWordCount();
+        updateWordAndHintCounters();
         updateSavedBadge();
         renderThinkReminder();
+        syncModeUI(true);
         if (state.attempts.length > 0) {
           renderFeedback(state.attempts[state.attempts.length - 1]);
         } else {
           feedbackContainer.classList.remove('is-visible');
+        }
+        if (!state.preHintDraft) {
+          wovenBanner.classList.remove('is-visible');
         }
       }
 
@@ -1844,15 +2616,27 @@
 
       promptInputEl.addEventListener('input', () => {
         state.prompt = promptInputEl.value;
-        updateWordCount();
+        updateWordAndHintCounters();
         checkErrorEl.classList.remove('is-visible');
         saveState();
       });
 
-      function updateWordCount() {
+      function updateWordAndHintCounters() {
         const w = countWords(promptInputEl.value);
         const l = countLines(promptInputEl.value);
         wordCountDisplay.textContent = `${w} word${w === 1 ? '' : 's'} · ${l} line${l === 1 ? '' : 's'}`;
+
+        const hintsLeft = countUnfilledHints(promptInputEl.value);
+        if (hintsLeft > 0) {
+          hintCounterBadge.textContent = `${hintsLeft} hint${hintsLeft === 1 ? '' : 's'} left to replace in your own words`;
+          hintCounterBadge.classList.remove('hidden', 'all-done');
+        } else if (state.preHintDraft) {
+          hintCounterBadge.textContent = 'All hints replaced in your own words!';
+          hintCounterBadge.classList.remove('hidden');
+          hintCounterBadge.classList.add('all-done');
+        } else {
+          hintCounterBadge.classList.add('hidden');
+        }
       }
 
       function updateSavedBadge() {
@@ -1874,7 +2658,7 @@
         `).join('');
       }
 
-      function handleCheckPrompt() {
+      async function handleCheckPrompt() {
         const text = promptInputEl.value.trim();
         if (text.length < 3) {
           checkErrorEl.textContent = 'Write at least a few words of your prompt first, then press "Check it".';
@@ -1884,7 +2668,33 @@
         }
         checkErrorEl.classList.remove('is-visible');
 
-        const report = analyzePrompt(state.think, text);
+        const wantsOnline = state.mode === 'online' && Boolean(state.apiKey.trim());
+        let report = null;
+
+        if (wantsOnline) {
+          if (!navigator.onLine) {
+            showToast('Wi-Fi is off — checking locally in Offline mode');
+            report = analyzePromptOffline(state.think, text);
+          } else {
+            btnCheckPrompt.disabled = true;
+            btnWeaveHints.disabled = true;
+            btnCheckPrompt.textContent = 'Checking with Gemini…';
+            try {
+              report = await analyzePromptOnline(state.think, text);
+            } catch (err) {
+              checkErrorEl.textContent = `${err.message} (Switched to Offline local check for this try so you can keep going.)`;
+              checkErrorEl.classList.add('is-visible');
+              report = analyzePromptOffline(state.think, text);
+            } finally {
+              btnCheckPrompt.disabled = false;
+              btnWeaveHints.disabled = false;
+              btnCheckPrompt.textContent = 'Check it';
+            }
+          }
+        } else {
+          report = analyzePromptOffline(state.think, text);
+        }
+
         state.attempts.push(report);
         if (state.attempts.length > 30) {
           state.attempts = [state.attempts[0], ...state.attempts.slice(-29)];
@@ -1894,6 +2704,67 @@
         feedbackContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
+      async function handleWeaveHints() {
+        const text = promptInputEl.value.trim();
+
+        if (!state.apiKey.trim()) {
+          openKeyModal();
+          showToast('Add your free Gemini API key to unlock smart woven hints');
+          return;
+        }
+        if (state.mode !== 'online') {
+          state.mode = 'online';
+          saveState();
+          syncModeUI(false);
+        }
+        if (!navigator.onLine) {
+          checkErrorEl.textContent = 'Weaving smart hints needs Online AI mode with Wi-Fi turned on. Turn on Wi-Fi or use Offline "Check it" questions instead.';
+          checkErrorEl.classList.add('is-visible');
+          return;
+        }
+        if (text.length < 5) {
+          checkErrorEl.textContent = 'Write your own rough first try first (even one sentence!), then click "Weave hints into draft" — writing it yourself is how you learn best.';
+          checkErrorEl.classList.add('is-visible');
+          promptInputEl.focus();
+          return;
+        }
+
+        checkErrorEl.classList.remove('is-visible');
+        btnWeaveHints.disabled = true;
+        btnCheckPrompt.disabled = true;
+        btnWeaveHints.textContent = '✦ Thinking of hints…';
+
+        try {
+          const result = await weaveHintsOnline(state.think, text);
+          state.preHintDraft = state.prompt;
+          state.prompt = result.wovenDraft;
+          promptInputEl.value = state.prompt;
+          wovenWhyText.textContent = result.whyTheseHints + ' Delete each [[HINT ...]] bracket and type your own words in its place!';
+          wovenBanner.classList.add('is-visible');
+          updateWordAndHintCounters();
+          saveState();
+          showToast('Smart hints woven in — replace each bracket in your own words!');
+        } catch (err) {
+          checkErrorEl.textContent = err.message || 'Could not weave hints right now. Try again in a moment.';
+          checkErrorEl.classList.add('is-visible');
+        } finally {
+          btnWeaveHints.disabled = false;
+          btnCheckPrompt.disabled = false;
+          btnWeaveHints.textContent = '✦ Weave hints into draft';
+        }
+      }
+
+      document.getElementById('btnUndoHints').addEventListener('click', () => {
+        if (!state.preHintDraft) return;
+        state.prompt = state.preHintDraft;
+        state.preHintDraft = '';
+        promptInputEl.value = state.prompt;
+        wovenBanner.classList.remove('is-visible');
+        updateWordAndHintCounters();
+        saveState();
+        showToast('Restored your draft before hints');
+      });
+
       function renderFeedback(latest) {
         feedbackContainer.classList.add('is-visible');
 
@@ -1901,6 +2772,10 @@
         document.getElementById('scoreLabel').textContent = latest.label;
         document.getElementById('detectedTaskName').textContent = latest.taskName;
         document.getElementById('detectedTaskHint').textContent = latest.taskHint;
+
+        const sourceBadge = document.getElementById('analysisSourceBadge');
+        sourceBadge.textContent = latest.sourceLabel || (latest.source === 'online' ? 'Gemini AI (Online)' : 'Offline Local');
+        sourceBadge.classList.toggle('is-ai', latest.source === 'online');
 
         const compareEl = document.getElementById('comparisonCard');
         const first = state.attempts[0];
@@ -1984,6 +2859,7 @@
         const previewEl = document.getElementById('finalPromptPreview');
         const summaryEl = document.getElementById('makeScoreSummary');
         const titleInput = document.getElementById('saveTitleInput');
+        const hintWarnEl = document.getElementById('makeHintWarning');
 
         if (!state.prompt.trim()) {
           emptyEl.classList.remove('hidden');
@@ -1994,6 +2870,14 @@
         emptyEl.classList.add('hidden');
         readyEl.classList.remove('hidden');
         previewEl.textContent = state.prompt;
+
+        const hintsLeft = countUnfilledHints(state.prompt);
+        if (hintsLeft > 0) {
+          hintWarnEl.textContent = `Heads up: you still have ${hintsLeft} [[HINT ...]] bracket${hintsLeft === 1 ? '' : 's'} inside your prompt. Head back to Engineer to replace ${hintsLeft === 1 ? 'it' : 'them'} with your own words before copying into Claude!`;
+          hintWarnEl.classList.add('is-visible');
+        } else {
+          hintWarnEl.classList.remove('is-visible');
+        }
 
         if (state.attempts.length === 0) {
           summaryEl.textContent = 'Not checked yet';
@@ -2117,6 +3001,7 @@
           };
           state.prompt = item.prompt;
           state.attempts = [];
+          state.preHintDraft = '';
           saveState();
           hydrateInputs();
           switchTab('engineer');
@@ -2132,12 +3017,13 @@
 
       function resetProject() {
         const hasWork = state.think.goal.trim() || state.think.audience.trim() || state.think.good.trim() || state.prompt.trim();
-        if (hasWork && !confirm('Start a fresh prompt? Your current Think notes and draft will be cleared (Saved prompts stay safe).')) {
+        if (hasWork && !confirm('Start a fresh prompt? Your current Think notes and draft will be cleared (Saved prompts and your API key stay safe).')) {
           return;
         }
         state.think = { goal: '', audience: '', good: '' };
         state.prompt = '';
         state.attempts = [];
+        state.preHintDraft = '';
         saveState();
         hydrateInputs();
         switchTab('think');
@@ -2149,7 +3035,8 @@
       document.getElementById('btnToMake').addEventListener('click', () => switchTab('make'));
       document.getElementById('btnBackToEngineer').addEventListener('click', () => switchTab('engineer'));
       document.getElementById('btnEmptyToEngineer').addEventListener('click', () => switchTab('engineer'));
-      document.getElementById('btnCheckPrompt').addEventListener('click', handleCheckPrompt);
+      btnCheckPrompt.addEventListener('click', handleCheckPrompt);
+      btnWeaveHints.addEventListener('click', handleWeaveHints);
       document.getElementById('btnResetProject').addEventListener('click', resetProject);
       document.getElementById('btnNewFromMake').addEventListener('click', resetProject);
       document.getElementById('btnSavePrompt').addEventListener('click', saveCurrentPrompt);
@@ -2205,7 +3092,18 @@
 
       hydrateInputs();
       updateNetworkBadge();
+      requestAnimationFrame(() => {
+        moveNavGlider(true);
+        moveModeGlider(true);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          moveNavGlider(true);
+          moveModeGlider(true);
+        });
+      }
     })();
   </script>
 </body>
 </html>
+```
