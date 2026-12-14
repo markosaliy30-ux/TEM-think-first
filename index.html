@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F4EE">
+  <meta name="description" content="TEM: Think First — Learn to think, engineer, and make professional-level AI prompts yourself.">
+  <title>TEM: Think First</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --bg: #F5F4EE;
+      --surface: #FAF9F5;
+      --surface-strong: #FFFFFF;
+      --border: #E4E1D6;
+      --border-strong: #CFCBC0;
+      --text: #262522;
+      --text-muted: #5C5851;
+      --text-subtle: #7A756C;
+      --accent: #D97757;
+      --accent-btn: #BC5939;
+      --accent-btn-hover: #A64B2E;
+      --accent-soft: #F7E8E1;
+      --sage: #3D6B52;
+      --sage-soft: #E5F0EA;
+      --amber: #8C5A1E;
+      --amber-soft: #F8EFE0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(38, 37, 34, 0.04);
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent-btn);
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 244, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .status-pill.is-offline .status-dot {
+      background: var(--accent);
+    }
+
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #ECEAE1;
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .nav-tab {
+      flex: 1 1 auto;
+      min-width: 92px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background: var(--surface-strong);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(38, 37, 34, 0.08);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-btn);
+    }
+
+    .nav-tab[aria-selected="true"] .step-num {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .badge-count {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--text-muted);
+    }
+
+    main {
+      flex: 1;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 18px 40px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .stage-header {
+      margin-bottom: 18px;
+    }
+
+    .stage-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-btn);
+      margin: 0 0 4px;
+    }
+
+    .stage-title {
+      font-size: 1.65rem;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+
+    .stage-intro {
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 65ch;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-white {
+      background: var(--surface-strong);
+    }
+
+    .card-accent {
+      background: var(--accent-soft);
+      border-color: #EAC7B8;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .field-hint {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      margin: 0 0 8px;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.97rem;
+      line-height: 1.55;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    textarea.prompt-box {
+      min-height: 210px;
+      font-size: 1rem;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.16);
+      outline: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 10px 18px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-btn);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-btn-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-strong);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #F0EFE8;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: #ECEAE1;
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
+    details.reminder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    details.reminder summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.reminder summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.reminder summary::after {
+      content: "Show";
+      font-size: 0.8rem;
+      color: var(--accent-btn);
+      font-weight: 600;
+    }
+
+    details.reminder[open] summary::after {
+      content: "Hide";
+    }
+
+    .reminder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .reminder-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin-bottom: 3px;
+    }
+
+    .reminder-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .editor-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .inline-alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 0.88rem;
+      border: 1px solid #EBD7B7;
+      display: none;
+    }
+
+    .inline-alert.is-visible {
+      display: block;
+    }
+
+    .feedback-wrap {
+      margin-top: 22px;
+      display: none;
+    }
+
+    .feedback-wrap.is-visible {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .score-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .score-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--surface-strong);
+      border: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .score-circle .num {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-circle .out-of {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+    }
+
+    .detected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-btn);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .score-summary h3 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .score-summary p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .compare-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+    }
+
+    .compare-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .compare-scores {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    .delta-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .delta-up {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .delta-same {
+      background: #ECEAE1;
+      color: var(--text-muted);
+    }
+
+    .delta-down {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .compare-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .mini-diff {
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .mini-diff.improved {
+      background: var(--sage-soft);
+      border-color: #C4DFD0;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .coaching-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .coaching-item {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+    }
+
+    .coaching-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-btn);
+      margin-bottom: 3px;
+    }
+
+    .coaching-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .coach-promise {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      margin: 6px 0 0;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pillar-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+    }
+
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .pillar-name {
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    .pillar-pts {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #ECEAE1;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill.is-strong {
+      background: var(--sage);
+    }
+
+    .pillar-reason {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .claude-tip {
+      background: #F1EFE7;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-top: 14px;
+      font-size: 0.89rem;
+    }
+
+    .prompt-preview {
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin: 0;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .checklist li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--sage);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .save-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .save-row input[type="text"] {
+      flex: 1 1 220px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .guide-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-btn);
+      margin-bottom: 4px;
+    }
+
+    .guide-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .guide-card p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .guide-q {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text);
+      margin: 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .honesty-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.91rem;
+    }
+
+    .honesty-list li {
+      margin-bottom: 6px;
+    }
+
+    .saved-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .saved-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .saved-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .saved-meta {
+      font-size: 0.79rem;
+      color: var(--text-subtle);
+    }
+
+    .saved-snippet {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin: 8px 0 10px;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    footer p {
+      margin: 4px auto;
+      max-width: 720px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 10px 14px; }
+      .nav-wrap { padding: 0 14px 8px; }
+      main { padding: 16px 14px 32px; }
+      .card { padding: 16px; }
+      .stage-title { font-size: 1.4rem; }
+      .nav-tab { font-size: 0.83rem; padding: 7px 8px; min-width: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./icon.svg" alt="" class="brand-mark" width="34" height="34">
+        <div>
+          <p class="brand-title">TEM: Think First</p>
+          <p class="brand-sub">Think · Engineer · Make</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="offlineBadge" class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="offlineText">Offline ready</span>
+        </span>
+        <button id="btnInstall" type="button" class="btn btn-primary btn-sm hidden">
+          Install App
+        </button>
+      </div>
+    </div>
+    <nav class="nav-wrap" aria-label="App sections">
+      <div class="nav-tabs" role="tablist">
+        <button id="tab-think" class="nav-tab" role="tab" aria-selected="true" aria-controls="panel-think" type="button">
+          <span class="step-num">1</span> Think
+        </button>
+        <button id="tab-engineer" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-engineer" type="button">
+          <span class="step-num">2</span> Engineer
+        </button>
+        <button id="tab-make" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-make" type="button">
+          <span class="step-num">3</span> Make
+        </button>
+        <button id="tab-guide" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-guide" type="button">
+          Guide
+        </button>
+        <button id="tab-saved" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-saved" type="button">
+          Saved <span id="savedCountBadge" class="badge-count">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- STAGE 1: THINK -->
+    <section id="panel-think" class="panel is-active" role="tabpanel" aria-labelledby="tab-think">
+      <div class="stage-header">
+        <p class="stage-kicker">Step 1 of 3 · Think</p>
+        <h1 class="stage-title">Clarify your idea before writing a prompt</h1>
+        <p class="stage-intro">
+          Most weak AI answers start with an unclear brief. Jot down three quick notes in plain English—these stay on your Chromebook and help TEM give you relevant coaching later.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="thinkGoal">What do you want to make?</label>
+          <p class="field-hint">Describe the thing you're creating or solving—for example, a polite reply to a landlord, a GCSE revision sheet, a budget plan, or a small script.</p>
+          <textarea id="thinkGoal" placeholder="e.g., A short, polite email explaining to our choir group that Tuesday's rehearsal is moved to Thursday..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="thinkAudience">Who is it for?</label>
+          <p class="field-hint">Who will read, learn from, or use the finished result? Mention their level, role, or what they care about.</p>
+          <textarea id="thinkAudience" placeholder="e.g., 35 community choir members, mostly older adults who appreciate clear, warm messages without clutter..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="thinkGood">What does "good" look like?</label>
+          <p class="field-hint">Picture a great result. What tone, depth, accuracy, or structure would make you smile and use it right away?</p>
+          <textarea id="thinkGood" placeholder="e.g., Under 150 words, warm and reassuring, gives the new date clearly at the top, and doesn't sound robotic..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnResetProject" type="button" class="btn btn-ghost">Start fresh</button>
+          <button id="btnToEngineer" type="button" class="btn btn-primary">Next: Engineer your prompt →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: ENGINEER -->
+    <section id="panel-engineer" class="panel" role="tabpanel" aria-labelledby="tab-engineer">
+      <div class="stage-header">
+        <p class="stage-kicker">Step 2 of 3 · Engineer</p>
+        <h1 class="stage-title">Write your own prompt, then check it</h1>
+        <p class="stage-intro">
+          Turn your thinking into clear instructions for Claude (or any AI). TEM coaches you with questions and hints—it will never write or rewrite your prompt for you.
+        </p>
+      </div>
+
+      <details class="reminder" open>
+        <summary>Your notes from Think</summary>
+        <div id="thinkReminderBody" class="reminder-grid"></div>
+      </details>
+
+      <div class="card">
+        <div class="field">
+          <label for="promptInput">Your prompt</label>
+          <p class="field-hint">Aim to cover the 6 essentials: Goal, Context, Audience, Format, Limits, and (when helpful) an Example.</p>
+          <textarea id="promptInput" class="prompt-box" placeholder="Write your prompt in your own words here..."></textarea>
+          <div class="editor-meta">
+            <span id="wordCountDisplay">0 words · 0 lines</span>
+            <span>Need a refresher? Open the <strong>Guide</strong> tab anytime.</span>
+          </div>
+          <div id="checkError" class="inline-alert" role="alert"></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnBackToThink" type="button" class="btn btn-ghost">← Edit Think notes</button>
+          <div class="btn-group">
+            <button id="btnCheckPrompt" type="button" class="btn btn-primary">Check it</button>
+            <button id="btnToMake" type="button" class="btn btn-secondary">Next: Make →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback Output -->
+      <div id="feedbackContainer" class="feedback-wrap" aria-live="polite">
+        <div class="card card-white">
+          <div class="score-hero">
+            <div class="score-badge-wrap">
+              <div class="score-circle" aria-label="Prompt score">
+                <span id="scoreValue" class="num">0</span>
+                <span class="out-of">/ 100</span>
+              </div>
+              <div class="score-summary">
+                <div class="detected-pill">
+                  <span>Detected:</span>
+                  <span id="detectedTaskName">General prompt</span>
+                </div>
+                <h3 id="scoreLabel">First draft</h3>
+                <p id="detectedTaskHint"></p>
+              </div>
+            </div>
+          </div>
+
+          <div id="comparisonCard" class="compare-box"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin: 0 0 4px; font-size: 1.25rem;">Coaching questions for your next edit</h2>
+          <p class="coach-promise">TEM gives you questions tailored to what you're making—the wording stays 100% yours.</p>
+          <ul id="coachingQuestions" class="coaching-list"></ul>
+          <div id="claudeTipsBox" class="claude-tip"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin: 0 0 4px; font-size: 1.25rem;">Score breakdown &amp; reasons</h2>
+          <p class="coach-promise">Every point is based on clear signals found locally inside your prompt.</p>
+          <div id="pillarList" class="pillar-grid"></div>
+
+          <details style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted);">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--text);">Honest note: what this offline checker can't detect</summary>
+            <p style="margin: 8px 0 0;">
+              Because TEM runs completely offline on your Chromebook with no AI API, it looks for structural clues, detail, and alignment with your Think notes. It <strong>cannot</strong> judge factual accuracy, real-world meaning, subtle contradictions, or whether an example you included is actually high quality. Treat the score as a helpful checklist, not a final mark.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: MAKE -->
+    <section id="panel-make" class="panel" role="tabpanel" aria-labelledby="tab-make">
+      <div class="stage-header">
+        <p class="stage-kicker">Step 3 of 3 · Make</p>
+        <h1 class="stage-title">Copy your finished prompt and build with AI</h1>
+        <p class="stage-intro">
+          Here is your prompt—written completely in your own words. Copy it into Claude or any AI tool, then refine the conversation if the first reply isn't quite right.
+        </p>
+      </div>
+
+      <div id="makeEmptyState" class="card empty-state">
+        <h3>No prompt written yet</h3>
+        <p>Head to <strong>2. Engineer</strong> to draft your prompt first, then come back here to copy or save it.</p>
+        <button id="btnEmptyToEngineer" type="button" class="btn btn-primary">Go to Engineer</button>
+      </div>
+
+      <div id="makeReadyState" class="hidden">
+        <div class="card card-white">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+            <h2 style="margin: 0; font-size: 1.2rem;">Your finished prompt</h2>
+            <span id="makeScoreSummary" class="status-pill">Not checked yet</span>
+          </div>
+          <pre id="finalPromptPreview" class="prompt-preview"></pre>
+          <div class="btn-row">
+            <button id="btnBackToEngineer" type="button" class="btn btn-ghost">← Keep refining</button>
+            <div class="btn-group">
+              <button id="btnCopyPrompt" type="button" class="btn btn-primary">Copy prompt</button>
+              <button id="btnNewFromMake" type="button" class="btn btn-secondary">Start a new prompt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin: 0 0 6px; font-size: 1.1rem;">Save to your offline library</h3>
+          <p class="field-hint" style="margin-bottom: 0;">Keep your best prompts on this Chromebook so you can reuse or study what worked.</p>
+          <div class="save-row">
+            <input id="saveTitleInput" type="text" placeholder="Give this prompt a short title (e.g., Choir rehearsal update)">
+            <button id="btnSavePrompt" type="button" class="btn btn-secondary">Save prompt</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin: 0 0 6px; font-size: 1.1rem;">Tips when you paste into Claude</h3>
+          <ul class="checklist">
+            <li>If you left placeholders like <code>[paste notes here]</code>, fill those in right before hitting send.</li>
+            <li>If the first reply is close but not perfect, treat it like a colleague—tell Claude specifically what worked and what to adjust.</li>
+            <li>For high-stakes facts, numbers, or legal/medical details, always double-check AI outputs with a trusted source.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="panel-guide" class="panel" role="tabpanel" aria-labelledby="tab-guide">
+      <div class="stage-header">
+        <p class="stage-kicker">Reference</p>
+        <h1 class="stage-title">A short guide to good prompting</h1>
+        <p class="stage-intro">
+          Good prompting isn't about secret magic words—it's about clear thinking. When you brief an AI the way you'd brief a bright new teammate, results improve immediately.
+        </p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <p class="guide-num">01 · Goal</p>
+          <h3>Be clear on the job</h3>
+          <p>Start with an unmistakable action (draft, summarise, compare, explain, debug) and the exact outcome you want.</p>
+          <p class="guide-q">Ask yourself: What should exist when the AI finishes?</p>
+        </article>
+
+        <article class="guide-card">
+          <p class="guide-num">02 · Context</p>
+          <h3>Share the backstory</h3>
+          <p>Give the situation, raw notes, or reason behind the task. AI can't read your mind or know what happened yesterday.</p>
+          <p class="guide-q">Ask yourself: What background would a human need to get this right?</p>
+        </article>
+
+        <article class="guide-card">
+          <p class="guide-num">03 · Audience</p>
+          <h3>Name who it's for</h3>
+          <p>State who will read or use the output, along with their experience level and what they care about.</p>
+          <p class="guide-q">Ask yourself: Would this sound right to that specific person?</p>
+        </article>
+
+        <article class="guide-card">
+          <p class="guide-num">04 · Format</p>
+          <h3>Describe the shape</h3>
+          <p>Specify structure—bullet points, short paragraphs, a table, numbered steps, headings, or an approximate length.</p>
+          <p class="guide-q">Ask yourself: What layout makes the answer easiest to use?</p>
+        </article>
+
+        <article class="guide-card">
+          <p class="guide-num">05 · Limits</p>
+          <h3>Set boundaries &amp; tone</h3>
+          <p>Mention tone, word limits, what to leave out, and whether the AI should say "I'm not sure" instead of guessing.</p>
+          <p class="guide-q">Ask yourself: What mistakes or clichés do I want to prevent?</p>
+        </article>
+
+        <article class="guide-card">
+          <p class="guide-num">06 · Examples</p>
+          <h3>Show, don't just tell</h3>
+          <p>Even one short sample sentence, style cue, or input/output pair can dramatically sharpen quality and voice.</p>
+          <p class="guide-q">Ask yourself: Can I show a tiny slice of what "good" looks like?</p>
+        </article>
+      </div>
+
+      <div class="card">
+        <h2 style="margin: 0 0 8px; font-size: 1.2rem;">Why Claude users especially benefit from clear structure</h2>
+        <p style="margin: 0 0 10px; font-size: 0.92rem; color: var(--text-muted);">
+          Claude responds particularly well to calm, well-organised prompts:
+        </p>
+        <ul class="honesty-list">
+          <li><strong>Separate instructions from raw text:</strong> Using short headings or simple tags like <code>&lt;context&gt;...&lt;/context&gt;</code> helps Claude see where your background material ends and your request begins.</li>
+          <li><strong>Explain the "why":</strong> Instead of only saying "keep it short", mentioning <em>why</em> (e.g., "busy parents will read this on their phones") helps Claude make better judgement calls.</li>
+          <li><strong>Invite clarifying questions:</strong> On complex tasks, letting Claude ask 2–3 quick questions first often beats guessing.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent">
+        <h2 style="margin: 0 0 6px; font-size: 1.2rem;">Honesty about offline checking</h2>
+        <p style="margin: 0 0 8px; font-size: 0.92rem;">
+          TEM: Think First is completely free, private, and works offline without an AI API. That means its feedback engine uses careful local rules rather than an AI model. Here is what it <strong>cannot</strong> detect:
+        </p>
+        <ul class="honesty-list" style="color: var(--text);">
+          <li><strong>True understanding or nuance:</strong> It spots structural clues and overlap with your Think notes, not deep meaning, humour, or irony.</li>
+          <li><strong>Factual or technical accuracy:</strong> It can't tell whether your subject facts, code assumptions, or dates are right.</li>
+          <li><strong>Hidden contradictions:</strong> If two parts of your prompt subtly clash, a local rule checker may not notice.</li>
+          <li><strong>Quality of your examples:</strong> It can notice that you gave an example, not judge whether the example itself is well written.</li>
+          <li><strong>Keyword stuffing:</strong> You could artificially raise the score by dropping in checklist words—always read your prompt as a human reader would!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SAVED PROMPTS -->
+    <section id="panel-saved" class="panel" role="tabpanel" aria-labelledby="tab-saved">
+      <div class="stage-header">
+        <p class="stage-kicker">Your Library</p>
+        <h1 class="stage-title">Saved prompts</h1>
+        <p class="stage-intro">
+          Stored privately on this Chromebook. Reuse a prompt, copy it, or load it back into Engineer to keep practising.
+        </p>
+      </div>
+      <div id="savedList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>TEM: Think First</strong> (Think · Engineer · Make) — Works 100% offline. Your notes and prompts stay on your device.</p>
+    <p>Independent learning tool. Not an official Anthropic or Claude product.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tem_think_first_v1';
+
+      const defaultState = {
+        think: { goal: '', audience: '', good: '' },
+        prompt: '',
+        attempts: [],
+        savedPrompts: []
+      };
+
+      let state = loadState();
+      let deferredInstallPrompt = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredCloneFallback(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            think: {
+              goal: typeof parsed?.think?.goal === 'string' ? parsed.think.goal : '',
+              audience: typeof parsed?.think?.audience === 'string' ? parsed.think.audience : '',
+              good: typeof parsed?.think?.good === 'string' ? parsed.think.good : ''
+            },
+            prompt: typeof parsed?.prompt === 'string' ? parsed.prompt : '',
+            attempts: Array.isArray(parsed?.attempts) ? parsed.attempts : [],
+            savedPrompts: Array.isArray(parsed?.savedPrompts) ? parsed.savedPrompts : []
+          };
+        } catch (e) {
+          return structuredCloneFallback(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function structuredCloneFallback(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function countWords(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return 0;
+        return trimmed.split(/\s+/).length;
+      }
+
+      function countLines(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return 0;
+        return trimmed.split(/\r?\n/).filter(l => l.trim().length > 0).length;
+      }
+
+      const STOPWORDS = new Set([
+        'the', 'and', 'for', 'with', 'that', 'this', 'from', 'have', 'will', 'would',
+        'should', 'could', 'about', 'into', 'your', 'our', 'their', 'they', 'them',
+        'what', 'when', 'where', 'which', 'who', 'how', 'why', 'want', 'make', 'need',
+        'good', 'looks', 'like', 'very', 'really', 'just', 'some', 'more', 'most',
+        'also', 'than', 'then', 'there', 'here', 'been', 'being', 'does', 'doing',
+        'done', 'please', 'help', 'write', 'create', 'give', 'using', 'used', 'able',
+        'sure', 'well', 'much', 'many', 'such', 'only', 'over', 'other', 'people'
+      ]);
+
+      function extractSignificantTokens(text) {
+        const cleaned = text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ');
+        const words = cleaned.split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS.has(w));
+        return Array.from(new Set(words));
+      }
+
+      function hasTokenOverlap(sourceText, targetText) {
+        const sourceTokens = extractSignificantTokens(sourceText);
+        if (sourceTokens.length === 0) return { checked: false, matched: 0, total: 0 };
+        const targetLower = targetText.toLowerCase();
+        let matched = 0;
+        for (const token of sourceTokens) {
+          const stem = token.length > 5 ? token.slice(0, token.length - 1) : token;
+          if (targetLower.includes(stem)) matched++;
+        }
+        return { checked: true, matched, total: sourceTokens.length };
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('is-visible');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      const TASKS = [
+        {
+          id: 'email',
+          name: 'Email or message',
+          hint: 'Clear messages depend on knowing the relationship, desired next step, and right tone.',
+          keywords: [
+            /\be-?mail\b/i, /\bletter\b/i, /\bmessage\b/i, /\breply\b/i, /\brespond\b/i,
+            /\bcover letter\b/i, /\bapolog(y|ise|ize)\b/i, /\binvit(e|ation)\b/i,
+            /\bfollow[\s-]?up\b/i, /\bannouncement\b/i, /\bcomplaint\b/i, /\bnewsletter\b/i,
+            /\bsubject line\b/i, /\bcolleague\b/i, /\blandlord\b/i, /\bclient\b/i
+          ],
+          questions: {
+            goal: 'What single action, decision, or feeling should the reader take away after reading this message?',
+            context: 'What is your relationship to the recipient, and what happened right before this message?',
+            audience: 'Who is receiving this, and how busy, formal, or sensitive is the situation?',
+            format: 'Do you want a subject line included, and roughly how many short paragraphs should it be?',
+            limits: 'What tone fits best (warm, calm, firm, diplomatic), and is there anything delicate you want the AI to avoid saying?',
+            examples: 'Could you include a short line showing how you naturally greet or sign off so it sounds like you?'
+          }
+        },
+        {
+          id: 'code',
+          name: 'Code, script, or spreadsheet formula',
+          hint: 'Technical prompts work best when the language, inputs, edge cases, and output format are unmistakable.',
+          keywords: [
+            /\bcode\b/i, /\bscript\b/i, /\bpython\b/i, /\bjavascript\b/i, /\bhtml\b/i,
+            /\bcss\b/i, /\bsql\b/i, /\bfunction\b/i, /\bweb\s?app\b/i, /\bwebsite\b/i,
+            /\bdebug\b/i, /\bbug\b/i, /\bregex\b/i, /\bformula\b/i, /\bexcel\b/i,
+            /\bgoogle sheets\b/i, /\bspreadsheet\b/i, /\bprogram\b/i, /\bautomate\b/i, /\bapi\b/i
+          ],
+          questions: {
+            goal: 'What exact input goes in, and what exact output or behaviour should happen when it runs?',
+            context: 'Which language, tool, or environment will this run in (e.g., Chromebook browser, Python 3, Google Sheets)?',
+            audience: 'Who will read or maintain this—do you want beginner-friendly comments explaining each step, or just clean minimal code?',
+            format: 'Should the AI return a single self-contained file, separate blocks, or a short walkthrough alongside the code?',
+            limits: 'Are there hard limits such as no paid APIs, no external libraries, offline support, or tricky edge cases to handle?',
+            examples: 'Can you show one sample input and the exact expected output so the AI can double-check its logic?'
+          }
+        },
+        {
+          id: 'learning',
+          name: 'Study guide, explanation, or lesson',
+          hint: 'Great learning prompts anchor tightly to the learner’s starting level and how they learn best.',
+          keywords: [
+            /\bstudy\b/i, /\blearn(ing|er)?\b/i, /\bteach\b/i, /\bexplain\b/i, /\blesson\b/i,
+            /\btutor\b/i, /\bquiz\b/i, /\bflashcard/i, /\bexam\b/i, /\bgcse\b/i, /\ba[\s-]?level\b/i,
+            /\brevision\b/i, /\bhomework\b/i, /\bworksheet\b/i, /\bsyllabus\b/i, /\bcurriculum\b/i,
+            /\bconcept\b/i, /\bworkshop\b/i
+          ],
+          questions: {
+            goal: 'What should the learner be able to understand, remember, or do by the end?',
+            context: 'Which exact topic or syllabus is this from, and which bit feels most confusing right now?',
+            audience: 'What is the learner’s age, exam level, or current familiarity with the subject?',
+            format: 'Would everyday analogies, a worked example, bulleted notes, or 3–5 self-check questions help most?',
+            limits: 'Should the AI avoid technical jargon, keep explanations bite-sized, or wait for your answer before revealing solutions?',
+            examples: 'Could you share one sample question or the style of explanation that clicks best for the learner?'
+          }
+        },
+        {
+          id: 'writing',
+          name: 'Article, post, essay, or speech',
+          hint: 'Strong non-fiction writing prompts specify the reader’s mindset, core angle, and voice to avoid.',
+          keywords: [
+            /\bblog\b/i, /\barticle\b/i, /\bessay\b/i, /\bspeech\b/i, /\bpost\b/i,
+            /\blinkedin\b/i, /\bsocial media\b/i, /\bheadline\b/i, /\bcaption\b/i,
+            /\bpresentation\b/i, /\btalk\b/i, /\bpodcast\b/i, /\breport\b/i, /\blanding page\b/i,
+            /\bcopywriting\b/i
+          ],
+          questions: {
+            goal: 'What single main point or takeaway should the reader still remember tomorrow?',
+            context: 'Where will this be published, and what key facts, stories, or notes must be woven in?',
+            audience: 'Who is reading this, and what do they already know, want, or feel sceptical about?',
+            format: 'Would subheadings, an opening hook, bullet takeaways, or a target word count make it work better?',
+            limits: 'What tone or phrasing should the AI stay away from (e.g., no buzzwords, clichés, or hype)?',
+            examples: 'Could you share 2–3 sentences in a voice or rhythm you admire so the AI has a clear style target?'
+          }
+        },
+        {
+          id: 'creative',
+          name: 'Creative writing or story',
+          hint: 'Creative prompts shine when you define the mood, point of view, tension, and clichés to steer clear of.',
+          keywords: [
+            /\bstory\b/i, /\bfiction\b/i, /\bpoem\b/i, /\bpoetry\b/i, /\bnovel\b/i,
+            /\bchapter\b/i, /\bcharacter\b/i, /\bdialogue\b/i, /\bscene\b/i, /\bplot\b/i,
+            /\bworldbuilding\b/i, /\bfantasy\b/i, /\bsci[\s-]?fi\b/i, /\bfairy\s?tale\b/i,
+            /\bscreenplay\b/i, /\blyrics\b/i, /\bsong\b/i
+          ],
+          questions: {
+            goal: 'What emotional shift, conflict, or turning point needs to happen in this piece?',
+            context: 'What is the setting, point of view (first or third person), and essential backstory?',
+            audience: 'Who is the reader (e.g., young children, teens, adult literary readers)?',
+            format: 'How long should it be, and should it lean more on dialogue, sensory detail, or brisk pacing?',
+            limits: 'Which tropes, endings, or overused phrases do you definitely want kept out?',
+            examples: 'Could you include a couple of sample lines or describe the exact atmosphere you’re aiming for?'
+          }
+        },
+        {
+          id: 'analysis',
+          name: 'Summary, editing, or analysis',
+          hint: 'Analysis prompts prevent guesswork when you include the source material and clear judging criteria.',
+          keywords: [
+            /\bsummar(y|ise|ize)\b/i, /\bedit\b/i, /\bproofread\b/i, /\brewrite\b/i,
+            /\bfeedback\b/i, /\bcritique\b/i, /\breview\b/i, /\bcompar(e|ison)\b/i,
+            /\bpros and cons\b/i, /\banalys(e|is)\b/i, /\banalyz(e|is)\b/i, /\bextract\b/i,
+            /\bmeeting notes\b/i, /\btranscript\b/i, /\bresearch\b/i
+          ],
+          questions: {
+            goal: 'What decision, insight, or improvement do you want to get from this review or summary?',
+            context: 'Have you included the source text (or a clear placeholder for it) and what criteria matter most?',
+            audience: 'Who will read the findings, and how much time or background knowledge do they have?',
+            format: 'Would a comparison table, top 5 takeaways, action items, or a light-touch edit list serve you best?',
+            limits: 'Should the AI stick strictly to the provided text and flag gaps rather than inventing details?',
+            examples: 'Can you show what one ideal summary bullet or table row would look like?'
+          }
+        },
+        {
+          id: 'planning',
+          name: 'Plan, schedule, or itinerary',
+          hint: 'Practical plans become immediately usable when you include real-world constraints like time and budget.',
+          keywords: [
+            /\bplan\b/i, /\bitinerary\b/i, /\bschedule\b/i, /\btimetable\b/i, /\bbudget\b/i,
+            /\bstrategy\b/i, /\broadmap\b/i, /\broutine\b/i, /\bworkout\b/i, /\bmeal plan\b/i,
+            /\btrip\b/i, /\bholiday\b/i, /\bevent\b/i, /\bagenda\b/i, /\bchecklist\b/i
+          ],
+          questions: {
+            goal: 'What concrete milestone or outcome should this plan get you to by the finish?',
+            context: 'What starting point, dates, location, or current realities does this plan need to fit around?',
+            audience: 'Who will actually follow this plan (just you, a family with kids, a small volunteer team)?',
+            format: 'Would a day-by-day timetable, phased checklist, or a table with time/cost columns be easiest to follow?',
+            limits: 'What hard limits apply—budget, hours per week, energy, dietary needs, or fixed deadlines?',
+            examples: 'Could you sketch one sample day or task at the level of detail you want?'
+          }
+        },
+        {
+          id: 'brainstorm',
+          name: 'Brainstorming or ideas',
+          hint: 'Idea prompts produce fresher options when you explain what you have already ruled out and what fits your taste.',
+          keywords: [
+            /\bbrainstorm\b/i, /\bideas?\b/i, /\bnames?\b/i, /\btitles?\b/i, /\bslogans?\b/i,
+            /\bconcepts?\b/i, /\boptions\b/i, /\bsuggestions\b/i, /\bthemes?\b/i, /\bgift\b/i
+          ],
+          questions: {
+            goal: 'What makes an idea a real winner for you rather than a generic suggestion?',
+            context: 'What is the project about, and what directions have you already tried or ruled out?',
+            audience: 'Whose attention, trust, or delight do these ideas need to earn?',
+            format: 'How many options would you like, and should each include a one-line note on why it works?',
+            limits: 'Are there words, vibes, or clichés you want the AI to steer clear of?',
+            examples: 'Can you list 1–2 existing ideas or names you already like (and why) to guide the AI’s taste?'
+          }
+        }
+      ];
+
+      const FALLBACK_TASK = {
+        id: 'general',
+        name: 'General prompt',
+        hint: 'Naming the exact type of thing you want to make (e.g., email, guide, plan, script) helps both you and the AI stay focused.',
+        questions: {
+          goal: 'What specific thing do you want the AI to produce, and what action verb describes that job best?',
+          context: 'What background details or raw material does the AI need so it doesn’t have to guess?',
+          audience: 'Who will read or use the finished output, and what level of detail suits them?',
+          format: 'What shape should the answer take—short paragraphs, bullets, numbered steps, or a table?',
+          limits: 'What tone, length limit, or "do not include" boundaries matter here?',
+          examples: 'Could you add one brief example or style cue to show what a good result looks like?'
+        }
+      };
+
+      function detectTask(think, promptText) {
+        let bestTask = FALLBACK_TASK;
+        let bestScore = 0;
+
+        for (const task of TASKS) {
+          let score = 0;
+          for (const rx of task.keywords) {
+            if (rx.test(think.goal)) score += 2.2;
+            if (rx.test(promptText)) score += 1.6;
+            if (rx.test(think.good)) score += 0.8;
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            bestTask = task;
+          }
+        }
+
+        return bestScore >= 1.5 ? bestTask : FALLBACK_TASK;
+      }
+
+      function analyzePrompt(think, promptText) {
+        const text = promptText.trim();
+        const words = countWords(text);
+        const lines = countLines(text);
+        const task = detectTask(think, text);
+
+        const goalVerbs = /\b(write|draft|create|build|make|design|explain|summaris[ez]|summariz[ez]|compare|analys[ez]|analyz[ez]|outline|list|generate|plan|review|edit|proofread|translate|brainstorm|suggest|recommend|debug|refactor|convert|extract|turn|transform|develop|prepare|compose|teach|quiz|help me|your task|i need you to|i want you to)\b/i;
+        const deliverableNouns = /\b(email|e-mail|letter|message|guide|plan|itinerary|script|code|function|app|website|essay|article|blog|post|speech|story|poem|summary|table|checklist|schedule|budget|quiz|worksheet|lesson|report|proposal|agenda|outline|ideas|names|options|formula|template|review|feedback)\b/i;
+
+        let goalScore = 0;
+        let goalReason = '';
+        const hasVerb = goalVerbs.test(text);
+        const hasDeliverable = deliverableNouns.test(text);
+
+        if (hasVerb && hasDeliverable && words >= 18) {
+          goalScore = 20;
+          goalReason = 'Clear action verb and specific deliverable with enough detail to act on.';
+        } else if (hasVerb && hasDeliverable) {
+          goalScore = 14;
+          goalReason = 'You named the action and output type, though adding a bit more detail will sharpen the goal.';
+        } else if (hasVerb || hasDeliverable) {
+          goalScore = words >= 18 ? 12 : 8;
+          goalReason = hasVerb
+            ? 'You included an action verb, but the exact finished deliverable could be stated more clearly.'
+            : 'You hinted at what you want, but opening with a direct action verb makes the job unmistakable.';
+        } else {
+          goalScore = words >= 20 ? 6 : 2;
+          goalReason = 'No clear action verb or explicit deliverable detected yet.';
+        }
+
+        const contextCues = /\b(context|background|because|since|currently|situation|scenario|working on|based on|here is|here are|below is|purpose|so that|in order to|i am a|i'm a|we are|we're|our team|my project|notes:|source:|details:|about my|for a project|regarding)\b/i;
+        const hasPlaceholderOrTags = /(<[a-z][a-z0-9_-]*>[\s\S]*<\/[a-z][a-z0-9_-]*>|\[[^\]]{3,}\])/i.test(text);
+        const goalOverlap = hasTokenOverlap(think.goal, text);
+
+        let contextScore = 0;
+        let contextReason = '';
+        const hasContextCue = contextCues.test(text);
+
+        if ((hasContextCue || hasPlaceholderOrTags) && words >= 35) {
+          contextScore = 18;
+          contextReason = 'Strong background cues give the AI useful context instead of forcing it to guess.';
+        } else if (hasContextCue || hasPlaceholderOrTags || (goalOverlap.checked && goalOverlap.matched >= 2 && words >= 25)) {
+          contextScore = 12;
+          contextReason = 'Some helpful background is present; adding the "why" or relevant facts could make it stronger.';
+        } else if (words >= 35) {
+          contextScore = 8;
+          contextReason = 'Your prompt has some length, though explicit background or situation details are hard to spot.';
+        } else {
+          contextScore = 2;
+          contextReason = 'Very little background context detected—the AI would have to guess your situation.';
+        }
+
+        const audienceCues = /\b(audience|reader|readers|for beginners|for a beginner|complete beginner|non-technical|technical|expert|advanced|intermediate|students?|pupils?|children|kids|teens?|adults?|parents?|teachers?|managers?|executives?|clients?|customers?|colleagues?|team|members?|patients?|visitors?|followers?|aged?\s+\d+|year\s+\d+|grade\s+\d+|gcse|a-level|novice|layperson|written for|aimed at|tailored to|intended for|who are|who have)\b/i;
+        const audienceOverlap = hasTokenOverlap(think.audience, text);
+
+        let audienceScore = 0;
+        let audienceReason = '';
+        const hasAudienceCue = audienceCues.test(text);
+        const matchesThinkAudience = audienceOverlap.checked && audienceOverlap.matched >= 1;
+
+        if (hasAudienceCue && (!audienceOverlap.checked || matchesThinkAudience)) {
+          audienceScore = 16;
+          audienceReason = 'Clearly specifies who the output is for so the AI can pitch the level and wording right.';
+        } else if (hasAudienceCue || matchesThinkAudience) {
+          audienceScore = 11;
+          audienceReason = 'Touches on the audience; spelling out their experience level or priorities would help even more.';
+        } else {
+          audienceScore = 0;
+          audienceReason = 'No clear mention of who will read or use the finished result.';
+        }
+
+        const formatStructure = /\b(bullet|bullets|bulleted|numbered|list|table|columns?|headings?|subheadings?|sections?|paragraphs?|markdown|json|csv|html|steps?|step-by-step|outline|template|subject line|code block|summary|takeaways|q&a|checklist|script|dialogue|format|layout|structure)\b/i;
+        const formatLength = /\b(words?|sentences?|lines?|paragraphs?|pages?|minutes?|short|brief|concise|detailed|in-depth|one-page|under \d+|around \d+|about \d+|at most \d+|maximum \d+|no more than \d+|\d+\s*(options|ideas|items|points|examples|questions|steps))\b/i;
+        const hasMultiLineStructure = lines >= 3;
+
+        let formatScore = 0;
+        let formatReason = '';
+        const hasStruct = formatStructure.test(text);
+        const hasLen = formatLength.test(text);
+
+        if (hasStruct && hasLen) {
+          formatScore = 16;
+          formatReason = 'Specifies both the layout/structure and the desired length or quantity.';
+        } else if (hasStruct) {
+          formatScore = 12;
+          formatReason = 'Good structural guidance; adding an approximate length or count would tighten it further.';
+        } else if (hasLen) {
+          formatScore = 8;
+          formatReason = 'Mentions length or quantity, but not how the output should be structured (e.g., bullets, sections, table).';
+        } else if (hasMultiLineStructure) {
+          formatScore = 4;
+          formatReason = 'Your prompt itself is nicely broken up, though it doesn’t yet tell the AI what output format to use.';
+        } else {
+          formatScore = 0;
+          formatReason = 'No output format, structure, or target length specified yet.';
+        }
+
+        const limitNegatives = /\b(avoid|don't|do not|never|without|no jargon|no clichés?|no buzzwords?|exclude|leave out|do not invent|don't guess|don't assume|only use|stick to|must not|limit|constraints?|boundaries|strictly|if you're unsure|if unsure|say so|ask clarifying questions?|ask me questions?)\b/i;
+        const toneCues = /\b(tone|voice|warm|calm|friendly|polite|formal|informal|casual|direct|concise|diplomatic|reassuring|encouraging|plain english|uk english|british english|clear and simple|empathetic|neutral|objective|playful|witty|conversational|firm)\b/i;
+        const goodOverlap = hasTokenOverlap(think.good, text);
+
+        let limitsScore = 0;
+        let limitsReason = '';
+        const hasNeg = limitNegatives.test(text);
+        const hasTone = toneCues.test(text);
+
+        if (hasNeg && hasTone) {
+          limitsScore = 16;
+          limitsReason = 'Sets clear boundaries and tone so the AI knows what to aim for and what to leave out.';
+        } else if (hasNeg || hasTone) {
+          limitsScore = 11;
+          limitsReason = hasTone
+            ? 'Describes the tone well; adding what to avoid or a hard boundary would reduce off-target results.'
+            : 'Includes helpful boundaries; naming the tone or voice you want would round this out.';
+        } else if (goodOverlap.checked && goodOverlap.matched >= 2) {
+          limitsScore = 7;
+          limitsReason = 'Echoes parts of your "what good looks like" notes, though explicit limits or tone cues would make it clearer.';
+        } else {
+          limitsScore = 0;
+          limitsReason = 'No clear tone, limits, or "avoid doing X" guardrails detected yet.';
+        }
+
+        const exampleCues = /\b(for example|e\.g\.|such as|like this|example:|sample:|<examples?>|similar to|in the style of|here is a sample|here's a sample|here is an example|here's an example|modelled on|modeled on|reference:|good looks like|input:|output:|draft:|snippet:)\b/i;
+        const hasQuotedSample = /["“'‘][^"”'’]{12,}["”'’]/.test(text);
+
+        let examplesScore = 0;
+        let examplesReason = '';
+
+        if (exampleCues.test(text) && (hasQuotedSample || lines >= 4 || words >= 45)) {
+          examplesScore = 14;
+          examplesReason = 'Includes a concrete example or style reference—one of the strongest ways to steer AI quality.';
+        } else if (exampleCues.test(text) || hasQuotedSample) {
+          examplesScore = 9;
+          examplesReason = 'Hints at an example or sample phrasing; making the sample slightly more concrete can boost accuracy.';
+        } else {
+          examplesScore = 0;
+          examplesReason = 'No example or sample style included (optional for simple tasks, a superpower for pro prompts).';
+        }
+
+        const totalScore = Math.min(100, goalScore + contextScore + audienceScore + formatScore + limitsScore + examplesScore);
+
+        const pillars = [
+          { id: 'goal', name: 'Goal', score: goalScore, max: 20, reason: goalReason },
+          { id: 'context', name: 'Context', score: contextScore, max: 18, reason: contextReason },
+          { id: 'audience', name: 'Audience', score: audienceScore, max: 16, reason: audienceReason },
+          { id: 'format', name: 'Format', score: formatScore, max: 16, reason: formatReason },
+          { id: 'limits', name: 'Limits & Tone', score: limitsScore, max: 16, reason: limitsReason },
+          { id: 'examples', name: 'Examples', score: examplesScore, max: 14, reason: examplesReason }
+        ];
+
+        const coaching = [];
+
+        if (think.audience.trim().length >= 4 && audienceOverlap.checked && audienceOverlap.matched === 0) {
+          const excerpt = think.audience.trim().slice(0, 80) + (think.audience.trim().length > 80 ? '…' : '');
+          coaching.push({
+            tag: 'Think → Engineer check · Audience',
+            text: `In Think, you wrote this is for "${excerpt}", but that doesn't seem to appear in your prompt yet. How could you tell the AI who will read or use this?`
+          });
+        }
+
+        if (think.good.trim().length >= 8 && goodOverlap.checked && goodOverlap.matched === 0) {
+          const excerpt = think.good.trim().slice(0, 85) + (think.good.trim().length > 85 ? '…' : '');
+          coaching.push({
+            tag: 'Think → Engineer check · Quality bar',
+            text: `In Think, you pictured "good" as "${excerpt}". Which of those qualities have you actually shared with the AI in your prompt?`
+          });
+        }
+
+        if (words < 15) {
+          coaching.push({
+            tag: 'Depth check',
+            text: `Your prompt is only ${words} word${words === 1 ? '' : 's'} long. Short prompts force the AI to fill in the blanks by guessing—which 2 or 3 details from your Think notes could you bring in?`
+          });
+        }
+
+        const vagueMatch = text.match(/\b(good|nice|great|better|interesting|professional|amazing|awesome|perfect)\b/i);
+        if (vagueMatch && limitsScore < 12) {
+          coaching.push({
+            tag: 'Clarity check',
+            text: `You used the word "${vagueMatch[0]}", which means different things to different people. What concrete qualities does "${vagueMatch[0]}" mean to you in this specific ${task.name.toLowerCase()}?`
+          });
+        }
+
+        if (words > 110 && lines <= 1) {
+          coaching.push({
+            tag: 'Readability check',
+            text: 'Your prompt is over 110 words in one continuous block. Could you split it into short labelled sections or line breaks (such as Context, Task, and Format) so every instruction stands out?'
+          });
+        }
+
+        const weakest = [...pillars]
+          .filter(p => (p.score / p.max) < 0.75)
+          .sort((a, b) => (a.score / a.max) - (b.score / b.max));
+
+        for (const p of weakest) {
+          if (coaching.length >= 5) break;
+          if (p.id === 'audience' && coaching.some(c => c.tag.includes('Audience'))) continue;
+          coaching.push({
+            tag: `${task.name} · ${p.name}`,
+            text: task.questions[p.id]
+          });
+        }
+
+        if (coaching.length === 0) {
+          coaching.push({
+            tag: 'Final polish check',
+            text: 'Every major prompt element is present! Before you copy this into Claude, read it once aloud: is there any detail you assumed the AI already knows, or any placeholder you still need to fill in?'
+          });
+          coaching.push({
+            tag: 'Stress-test question',
+            text: `If an assistant followed your exact words literally, is there any part of this ${task.name.toLowerCase()} they might misinterpret?`
+          });
+        }
+
+        let claudeTip = '';
+        if (words > 65 && !hasPlaceholderOrTags && lines < 3) {
+          claudeTip = 'Claude-friendly hint: When your prompt mixes background details and instructions, try separating them with simple headings or XML tags like <context> and <task> so nothing gets blended together.';
+        } else if (/\b(don't|do not|never|avoid)\b/i.test(text) && !/\b(because|so that|since|as they)\b/i.test(text)) {
+          claudeTip = 'Claude-friendly hint: Claude follows constraints even more faithfully when you briefly explain why a rule matters—could you add the reason behind one of your limits?';
+        } else if (!/\b(ask.*questions?|clarifying|unsure|don't know)\b/i.test(text) && words >= 30) {
+          claudeTip = 'Claude-friendly hint: For complex or personal tasks, you can invite Claude to ask 2–3 quick clarifying questions first (or say when information is missing) instead of guessing.';
+        } else {
+          claudeTip = 'Claude-friendly hint: After you paste this prompt, remember that great results often come from a two-step conversation—give specific feedback on the first reply rather than starting from scratch.';
+        }
+
+        let label = 'Early seed';
+        if (totalScore >= 90) label = 'Pro-level prompt';
+        else if (totalScore >= 75) label = 'Strong, clear prompt';
+        else if (totalScore >= 55) label = 'Solid foundation';
+        else if (totalScore >= 35) label = 'Taking shape';
+
+        return {
+          timestamp: Date.now(),
+          words,
+          lines,
+          score: totalScore,
+          label,
+          taskId: task.id,
+          taskName: task.name,
+          taskHint: task.hint,
+          pillars,
+          coaching,
+          claudeTip
+        };
+      }
+
+      const tabs = ['think', 'engineer', 'make', 'guide', 'saved'];
+      const thinkGoalEl = document.getElementById('thinkGoal');
+      const thinkAudienceEl = document.getElementById('thinkAudience');
+      const thinkGoodEl = document.getElementById('thinkGood');
+      const promptInputEl = document.getElementById('promptInput');
+      const wordCountDisplay = document.getElementById('wordCountDisplay');
+      const checkErrorEl = document.getElementById('checkError');
+      const feedbackContainer = document.getElementById('feedbackContainer');
+      const savedCountBadge = document.getElementById('savedCountBadge');
+
+      function switchTab(tabName) {
+        tabs.forEach(t => {
+          const btn = document.getElementById('tab-' + t);
+          const panel = document.getElementById('panel-' + t);
+          const active = t === tabName;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          panel.classList.toggle('is-active', active);
+        });
+
+        if (tabName === 'engineer') renderThinkReminder();
+        if (tabName === 'make') renderMakePanel();
+        if (tabName === 'saved') renderSavedList();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabs.forEach(t => {
+        document.getElementById('tab-' + t).addEventListener('click', () => switchTab(t));
+      });
+
+      function hydrateInputs() {
+        thinkGoalEl.value = state.think.goal;
+        thinkAudienceEl.value = state.think.audience;
+        thinkGoodEl.value = state.think.good;
+        promptInputEl.value = state.prompt;
+        updateWordCount();
+        updateSavedBadge();
+        renderThinkReminder();
+        if (state.attempts.length > 0) {
+          renderFeedback(state.attempts[state.attempts.length - 1]);
+        } else {
+          feedbackContainer.classList.remove('is-visible');
+        }
+      }
+
+      thinkGoalEl.addEventListener('input', () => { state.think.goal = thinkGoalEl.value; saveState(); });
+      thinkAudienceEl.addEventListener('input', () => { state.think.audience = thinkAudienceEl.value; saveState(); });
+      thinkGoodEl.addEventListener('input', () => { state.think.good = thinkGoodEl.value; saveState(); });
+
+      promptInputEl.addEventListener('input', () => {
+        state.prompt = promptInputEl.value;
+        updateWordCount();
+        checkErrorEl.classList.remove('is-visible');
+        saveState();
+      });
+
+      function updateWordCount() {
+        const w = countWords(promptInputEl.value);
+        const l = countLines(promptInputEl.value);
+        wordCountDisplay.textContent = `${w} word${w === 1 ? '' : 's'} · ${l} line${l === 1 ? '' : 's'}`;
+      }
+
+      function updateSavedBadge() {
+        savedCountBadge.textContent = String(state.savedPrompts.length);
+      }
+
+      function renderThinkReminder() {
+        const container = document.getElementById('thinkReminderBody');
+        const items = [
+          { label: 'What to make', val: state.think.goal.trim() || 'Not noted yet (optional, but helps TEM coach you).' },
+          { label: 'Who it is for', val: state.think.audience.trim() || 'Not noted yet.' },
+          { label: 'What "good" looks like', val: state.think.good.trim() || 'Not noted yet.' }
+        ];
+        container.innerHTML = items.map(item => `
+          <div class="reminder-item">
+            <strong>${escapeHtml(item.label)}</strong>
+            <p>${escapeHtml(item.val)}</p>
+          </div>
+        `).join('');
+      }
+
+      function handleCheckPrompt() {
+        const text = promptInputEl.value.trim();
+        if (text.length < 3) {
+          checkErrorEl.textContent = 'Write at least a few words of your prompt first, then press "Check it".';
+          checkErrorEl.classList.add('is-visible');
+          promptInputEl.focus();
+          return;
+        }
+        checkErrorEl.classList.remove('is-visible');
+
+        const report = analyzePrompt(state.think, text);
+        state.attempts.push(report);
+        if (state.attempts.length > 30) {
+          state.attempts = [state.attempts[0], ...state.attempts.slice(-29)];
+        }
+        saveState();
+        renderFeedback(report);
+        feedbackContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function renderFeedback(latest) {
+        feedbackContainer.classList.add('is-visible');
+
+        document.getElementById('scoreValue').textContent = String(latest.score);
+        document.getElementById('scoreLabel').textContent = latest.label;
+        document.getElementById('detectedTaskName').textContent = latest.taskName;
+        document.getElementById('detectedTaskHint').textContent = latest.taskHint;
+
+        const compareEl = document.getElementById('comparisonCard');
+        const first = state.attempts[0];
+        const attemptNum = state.attempts.length;
+
+        if (attemptNum <= 1) {
+          compareEl.innerHTML = `
+            <div class="compare-head">
+              <strong>Attempt 1 — First try saved as your baseline</strong>
+              <span class="delta-pill delta-same">${latest.score} / 100</span>
+            </div>
+            <p style="margin: 6px 0 0; font-size: 0.86rem; color: var(--text-muted);">
+              Use the coaching questions below to revise your prompt in your own words, then press <strong>Check it</strong> again to compare your progress against this first try.
+            </p>
+          `;
+        } else {
+          const diff = latest.score - first.score;
+          let deltaClass = 'delta-same';
+          let deltaText = 'Same score as first try';
+          if (diff > 0) {
+            deltaClass = 'delta-up';
+            deltaText = `+${diff} pts from first try`;
+          } else if (diff < 0) {
+            deltaClass = 'delta-down';
+            deltaText = `${diff} pts from first try`;
+          }
+
+          const pillarDiffs = latest.pillars.map((p, idx) => {
+            const firstP = first.pillars[idx];
+            const pDiff = firstP ? p.score - firstP.score : 0;
+            const cls = pDiff > 0 ? 'mini-diff improved' : 'mini-diff';
+            const arrow = pDiff !== 0 ? `${firstP.score} → ${p.score}` : `${p.score}/${p.max}`;
+            return `<span class="${cls}">${escapeHtml(p.name)}: ${escapeHtml(arrow)}</span>`;
+          }).join('');
+
+          compareEl.innerHTML = `
+            <div class="compare-head">
+              <div class="compare-scores">
+                <span><strong>First try:</strong> ${first.score}/100</span>
+                <span aria-hidden="true">→</span>
+                <span><strong>Latest (Try #${attemptNum}):</strong> ${latest.score}/100</span>
+              </div>
+              <span class="delta-pill ${deltaClass}">${escapeHtml(deltaText)}</span>
+            </div>
+            <div class="compare-pillars">${pillarDiffs}</div>
+          `;
+        }
+
+        const coachingEl = document.getElementById('coachingQuestions');
+        coachingEl.innerHTML = latest.coaching.map(item => `
+          <li class="coaching-item">
+            <div class="coaching-tag">${escapeHtml(item.tag)}</div>
+            <p>${escapeHtml(item.text)}</p>
+          </li>
+        `).join('');
+
+        document.getElementById('claudeTipsBox').textContent = latest.claudeTip;
+
+        const pillarEl = document.getElementById('pillarList');
+        pillarEl.innerHTML = latest.pillars.map(p => {
+          const pct = Math.round((p.score / p.max) * 100);
+          const strongClass = pct >= 75 ? 'is-strong' : '';
+          return `
+            <div class="pillar-card">
+              <div class="pillar-top">
+                <span class="pillar-name">${escapeHtml(p.name)}</span>
+                <span class="pillar-pts">${p.score} / ${p.max}</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuenow="${p.score}" aria-valuemin="0" aria-valuemax="${p.max}" aria-label="${escapeHtml(p.name)} score">
+                <div class="bar-fill ${strongClass}" style="width: ${pct}%;"></div>
+              </div>
+              <p class="pillar-reason">${escapeHtml(p.reason)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderMakePanel() {
+        const emptyEl = document.getElementById('makeEmptyState');
+        const readyEl = document.getElementById('makeReadyState');
+        const previewEl = document.getElementById('finalPromptPreview');
+        const summaryEl = document.getElementById('makeScoreSummary');
+        const titleInput = document.getElementById('saveTitleInput');
+
+        if (!state.prompt.trim()) {
+          emptyEl.classList.remove('hidden');
+          readyEl.classList.add('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        readyEl.classList.remove('hidden');
+        previewEl.textContent = state.prompt;
+
+        if (state.attempts.length === 0) {
+          summaryEl.textContent = 'Not checked yet';
+        } else if (state.attempts.length === 1) {
+          summaryEl.textContent = `Score: ${state.attempts[0].score}/100`;
+        } else {
+          const first = state.attempts[0].score;
+          const latest = state.attempts[state.attempts.length - 1].score;
+          const diff = latest - first;
+          const sign = diff > 0 ? `+${diff}` : `${diff}`;
+          summaryEl.textContent = `Latest: ${latest}/100 (${sign} from first try)`;
+        }
+
+        if (!titleInput.value.trim() && state.think.goal.trim()) {
+          titleInput.placeholder = `e.g., ${state.think.goal.trim().slice(0, 42)}`;
+        }
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {}
+        }
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function saveCurrentPrompt() {
+        const text = state.prompt.trim();
+        if (!text) return;
+
+        const titleInput = document.getElementById('saveTitleInput');
+        const fallbackTitle = state.think.goal.trim().slice(0, 48) || text.slice(0, 48);
+        const title = titleInput.value.trim() || fallbackTitle;
+        const latestScore = state.attempts.length > 0 ? state.attempts[state.attempts.length - 1].score : null;
+        const firstScore = state.attempts.length > 0 ? state.attempts[0].score : null;
+
+        state.savedPrompts.unshift({
+          id: 'p_' + Date.now(),
+          title,
+          prompt: text,
+          think: { ...state.think },
+          firstScore,
+          latestScore,
+          savedAt: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+        });
+
+        saveState();
+        updateSavedBadge();
+        titleInput.value = '';
+        showToast('Saved to your Chromebook library');
+      }
+
+      function renderSavedList() {
+        const listEl = document.getElementById('savedList');
+        if (state.savedPrompts.length === 0) {
+          listEl.innerHTML = `
+            <div class="card empty-state">
+              <h3>No saved prompts yet</h3>
+              <p>When you finish a prompt in <strong>3. Make</strong>, save it here to build your personal prompt toolkit.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = state.savedPrompts.map(item => {
+          const scoreNote = item.latestScore !== null
+            ? (item.firstScore !== null && item.firstScore !== item.latestScore
+              ? `Score: ${item.firstScore} → ${item.latestScore}/100`
+              : `Score: ${item.latestScore}/100`)
+            : 'Unscored';
+
+          return `
+            <article class="saved-item" data-id="${escapeHtml(item.id)}">
+              <div class="saved-head">
+                <h3 class="saved-title">${escapeHtml(item.title)}</h3>
+                <span class="saved-meta">${escapeHtml(item.savedAt)} · ${escapeHtml(scoreNote)}</span>
+              </div>
+              <div class="saved-snippet">${escapeHtml(item.prompt)}</div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" data-action="copy">Copy</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="load">Load into Editor</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="delete">Delete</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('savedList').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const card = btn.closest('.saved-item');
+        const id = card?.getAttribute('data-id');
+        const item = state.savedPrompts.find(p => p.id === id);
+        if (!item) return;
+
+        const action = btn.getAttribute('data-action');
+        if (action === 'copy') {
+          const ok = await copyTextToClipboard(item.prompt);
+          showToast(ok ? 'Prompt copied to clipboard' : 'Could not copy automatically—select text manually.');
+        } else if (action === 'load') {
+          state.think = {
+            goal: item.think?.goal || '',
+            audience: item.think?.audience || '',
+            good: item.think?.good || ''
+          };
+          state.prompt = item.prompt;
+          state.attempts = [];
+          saveState();
+          hydrateInputs();
+          switchTab('engineer');
+          showToast('Loaded into Engineer');
+        } else if (action === 'delete') {
+          state.savedPrompts = state.savedPrompts.filter(p => p.id !== id);
+          saveState();
+          updateSavedBadge();
+          renderSavedList();
+          showToast('Removed from Saved');
+        }
+      });
+
+      function resetProject() {
+        const hasWork = state.think.goal.trim() || state.think.audience.trim() || state.think.good.trim() || state.prompt.trim();
+        if (hasWork && !confirm('Start a fresh prompt? Your current Think notes and draft will be cleared (Saved prompts stay safe).')) {
+          return;
+        }
+        state.think = { goal: '', audience: '', good: '' };
+        state.prompt = '';
+        state.attempts = [];
+        saveState();
+        hydrateInputs();
+        switchTab('think');
+        showToast('Ready for a fresh idea');
+      }
+
+      document.getElementById('btnToEngineer').addEventListener('click', () => switchTab('engineer'));
+      document.getElementById('btnBackToThink').addEventListener('click', () => switchTab('think'));
+      document.getElementById('btnToMake').addEventListener('click', () => switchTab('make'));
+      document.getElementById('btnBackToEngineer').addEventListener('click', () => switchTab('engineer'));
+      document.getElementById('btnEmptyToEngineer').addEventListener('click', () => switchTab('engineer'));
+      document.getElementById('btnCheckPrompt').addEventListener('click', handleCheckPrompt);
+      document.getElementById('btnResetProject').addEventListener('click', resetProject);
+      document.getElementById('btnNewFromMake').addEventListener('click', resetProject);
+      document.getElementById('btnSavePrompt').addEventListener('click', saveCurrentPrompt);
+
+      document.getElementById('btnCopyPrompt').addEventListener('click', async () => {
+        const ok = await copyTextToClipboard(state.prompt);
+        showToast(ok ? 'Prompt copied! Paste it into Claude.' : 'Could not copy automatically—select and press Ctrl+C.');
+      });
+
+      function updateNetworkBadge() {
+        const badge = document.getElementById('offlineBadge');
+        const label = document.getElementById('offlineText');
+        if (navigator.onLine) {
+          badge.classList.remove('is-offline');
+          label.textContent = 'Offline ready';
+        } else {
+          badge.classList.add('is-offline');
+          label.textContent = 'Working offline';
+        }
+      }
+      window.addEventListener('online', updateNetworkBadge);
+      window.addEventListener('offline', updateNetworkBadge);
+
+      const btnInstall = document.getElementById('btnInstall');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        btnInstall.classList.remove('hidden');
+      });
+
+      btnInstall.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Installing TEM: Think First…');
+        }
+        deferredInstallPrompt = null;
+        btnInstall.classList.add('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        btnInstall.classList.add('hidden');
+        showToast('TEM: Think First installed!');
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      hydrateInputs();
+      updateNetworkBadge();
+    })();
+  </script>
+</body>
+</html>
