@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "TEM: Think First",
+  "short_name": "TEM",
+  "description": "Think, Engineer, Make — Learn to write professional AI prompts yourself, offline on your Chromebook.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F4EE",
+  "theme_color": "#F5F4EE",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
