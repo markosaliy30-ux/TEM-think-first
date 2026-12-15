@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tem-think-first-v2';
+const CACHE_NAME = 'tem-think-first-v3';
 const ASSETS = [
   './',
   './index.html',
